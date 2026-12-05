@@ -48,7 +48,10 @@ async function subscribe(request, env, url) {
       return fail(hop + "-" + res.status + signin);
     }
   } catch { return fail("network"); }
-  if (text.includes('"ok":true')) return done("/subscribed");
+  if (text.includes('"ok":true')) {
+    const next = (form.get("next") || "").toString();
+    return done(next === "/thank-you-solarpunk-bc96e9fad332" ? next : "/subscribed");
+  }
   if (text.includes('unauthorized')) return fail("token");
   if (text.includes('"ok":false')) return fail("rejected");
   if (/<html/i.test(text)) return fail("google-" + res.status);

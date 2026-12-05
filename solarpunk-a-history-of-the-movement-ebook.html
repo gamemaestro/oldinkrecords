@@ -72,7 +72,7 @@
    "image": "https://oldinkrecords.com/cover-solarpunk-a-history.jpg",
    "offers": {
     "@type": "Offer",
-    "price": "7.00",
+    "price": "0.00",
     "priceCurrency": "USD",
     "availability": "https://schema.org/InStock",
     "url": "https://oldinkrecords.com/solarpunk-a-history-of-the-movement-ebook"
@@ -105,7 +105,16 @@
         <h1>Solarpunk: A History of the Movement</h1>
         <p class="subhead" style="text-align:left;margin:4px 0 18px">From Octavia E. Butler&rsquo;s California to a global movement</p>
         <div class="meta"><span>Illustrated e-book</span><span>PDF</span><span>14 pages</span><span>Instant download</span></div>
-        <div class="buy"><span class="price">$7</span><a class="btn" href="https://buy.stripe.com/fZu5kDcVuglm77ZcV50Ba02">Buy the e-Book</a></div>
+        <div class="buy"><span class="price">Free</span></div>
+        <form class="signup" id="get" action="/subscribe" method="post" data-next="/thank-you-solarpunk-bc96e9fad332" style="margin:0 0 8px;justify-content:flex-start">
+          <label for="signup-email-ebook" class="sr-only">Email address</label>
+          <input id="signup-email-ebook" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+          <input type="hidden" name="source" value="solarpunk-ebook">
+          <input type="hidden" name="next" value="/thank-you-solarpunk-bc96e9fad332">
+          <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn" type="submit">Get the Free e-Book</button>
+        </form>
+        <p style="margin:0 0 18px;font-size:14px;color:var(--cream-dim)">Free with email signup. You&rsquo;ll land on the download page and join Letters from the Scriptorium. Unsubscribe anytime. <a href="/privacy">Privacy</a></p>
         <p>The future doesn&rsquo;t have to look like a disaster movie. Solarpunk is the movement imagining a sustainable, just, and beautiful future, and asking people to start building it now. This is its story: where it came from, who shaped it, what it believes, and where it&rsquo;s headed.</p>
       </div>
     </div>
@@ -159,7 +168,7 @@
         <li>Technologists and builders who want the vision behind the work</li>
         <li>Teachers and organizers who need a clear, sourced introduction</li>
       </ul>
-      <div class="buy" style="margin-top:26px"><span class="price">$7</span><a class="btn" href="https://buy.stripe.com/fZu5kDcVuglm77ZcV50Ba02">Buy the e-Book</a></div>
+      <div class="buy" style="margin-top:26px"><span class="price">Free</span><a class="btn" href="#get">Get the Free e-Book</a></div>
     </div>
   </section>
 
@@ -168,16 +177,17 @@
       <h2 style="margin-bottom:18px">FAQs</h2>
       <div class="faq">
         <h3>What format is it?</h3><p>An illustrated PDF, 14 pages, that reads well on a phone, tablet, or computer.</p>
-        <h3>How do I get it?</h3><p>Right after checkout, you land on a download page. Save the file anywhere you like.</p>
+        <h3>How do I get it?</h3><p>Enter your email and you land right on the download page. Save the file anywhere you like. You&rsquo;ll also get Letters from the Scriptorium, and you can unsubscribe anytime.</p>
         <h3>Is it sourced?</h3><p>Yes. Every part draws on published sources, listed at the end.</p>
         <h3>Was AI used to make it?</h3><p>Yes, and we say so openly. It was researched, edited, and art directed by Old Ink Records with AI writing and image tools, and every page was reviewed, edited, and art directed by a person before publishing. <a href="/creation-policy">Our Creation Policy</a></p>
-        <h3>Can I get a refund?</h3><p>It&rsquo;s a digital download, so all sales are final. If your file arrives damaged or won&rsquo;t open, email info@oldinkrecords.com and we&rsquo;ll send a new copy. <a href="/terms">Terms</a></p>
+        <h3>Is it really free?</h3><p>Yes. If your file won&rsquo;t open, email info@oldinkrecords.com and we&rsquo;ll send a new copy. <a href="/terms">Terms</a></p>
       </div>
     </div>
   </section>
 </main>
-<div class="buybar" aria-hidden="true"><span>The e-book · $7</span><a class="btn" href="https://buy.stripe.com/fZu5kDcVuglm77ZcV50Ba02" tabindex="-1">Buy the e-Book</a></div>
+<div class="buybar" aria-hidden="true"><span>The e-book · Free</span><a class="btn" href="#get" tabindex="-1">Get It Free</a></div>
 <script>(function(){var b=document.querySelector('.buybar'),t=document.querySelector('.product .buy');if(!b||!t||!('IntersectionObserver' in window))return;document.body.classList.add('has-buybar');new IntersectionObserver(function(e){var past=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;b.classList.toggle('show',past);b.setAttribute('aria-hidden',past?'false':'true');b.querySelector('a').tabIndex=past?0:-1;}).observe(t);})();</script>
+<script src="/signup.js" defer></script>
 
 <footer>
   <div class="wrap">

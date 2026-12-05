@@ -19,7 +19,7 @@
         method: "POST",
         mode: "no-cors",
         body: new URLSearchParams({ token: TOKEN, email: email, source: src ? src.value : "site" })
-      }).then(function () { location.href = "/subscribed"; })
+      }).then(function () { location.href = form.getAttribute("data-next") || "/subscribed"; })
         .catch(function () { location.href = "/subscribe-error?r=browser-network"; });
     });
   });
