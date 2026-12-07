@@ -256,3 +256,13 @@ article.essay .thanks{font-size:22px;color:var(--gold-soft)}
 .c-dl{grid-row:1/3;grid-column:2;font-family:Cinzel,serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:10px 16px;border:1px solid var(--hair);border-radius:999px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .c-dl:hover{border-color:var(--gold)}
 .commons-head h1{font-size:clamp(40px,6vw,64px)}
+
+/* Dec 2026: 4-link nav collapses to a menu on phones */
+.menu-btn{display:none}
+@media (max-width:600px){
+  .bar .wrap{flex-direction:row;justify-content:space-between;flex-wrap:wrap;padding-block:8px}
+  .menu-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--hair);border-radius:999px;background:transparent;color:var(--cream);font-family:var(--display);font-size:13px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+  .menu-btn[aria-expanded="true"]{border-color:var(--gold);color:var(--gold)}
+  .bar nav{display:none;width:100%;flex-direction:column;align-items:center;gap:0;padding-block:6px 10px;border-top:1px solid var(--hair);margin-top:8px}
+  .bar nav.open{display:flex}
+}
