@@ -6,6 +6,10 @@ const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,253}\.[^\s@]{2,}$/;
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // artofrecordkeeping.com: the show's own landing page; every other path is served from the site.
+    if (url.hostname.replace(/^www\./, "") === "artofrecordkeeping.com" && url.pathname === "/") {
+      return env.ASSETS.fetch(new Request(new URL("/rk-landing", url.origin), request));
+    }
     if (url.pathname === "/subscribe") {
       if (request.method !== "POST") return Response.redirect(new URL("/#letters", url.origin).toString(), 303);
       try { return await subscribe(request, env, url); }

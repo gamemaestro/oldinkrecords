@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Notebook | Old Ink Records</title>
-<meta name="description" content="The Notebook: notes from every Old Ink Records project, including the Keeper's Notes from The Art of Record Keeping. Coming soon.">
+<meta name="description" content="The Notebook: notes from every Old Ink Records project, including the Keeper's Notes from The Art of Record Keeping. ">
 <link rel="canonical" href="https://oldinkrecords.com/notebook">
 <link rel="icon" href="/old-ink-mark.png" type="image/png">
 <meta name="theme-color" content="#1a1a1a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Old Ink Records">
 <meta property="og:title" content="The Notebook | Old Ink Records">
-<meta property="og:description" content="The Notebook: notes from every Old Ink Records project, including the Keeper's Notes from The Art of Record Keeping. Coming soon.">
+<meta property="og:description" content="The Notebook: notes from every Old Ink Records project, including the Keeper's Notes from The Art of Record Keeping. ">
 <meta property="og:url" content="https://oldinkrecords.com/notebook">
 <meta property="og:image" content="https://oldinkrecords.com/og-image.jpg">
 <meta property="og:image:alt" content="The Old Ink Records scriptorium: a candlelit library with open books and ladders, beside arched windows looking out on a glowing solarpunk city by the water.">
@@ -65,7 +65,7 @@
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/style.css?v=5">
 <style>
-.nb{background:#efe6d6;color:#2a241c;background-image:repeating-linear-gradient(180deg,transparent 0 35px,rgba(120,96,60,.16) 35px 36px)}
+.nb{background:#f7f3eb;color:#2a241c;background-image:repeating-linear-gradient(180deg,transparent 0 35px,rgba(120,96,60,.2) 35px 36px);position:relative;overflow:hidden;isolation:isolate}
 .nb .wrap{padding-block:88px 96px;max-width:760px;display:flex;flex-direction:column;gap:18px;position:relative}
 .nb .wrap::before{content:"";position:absolute;left:4px;top:0;bottom:0;width:1px;background:rgba(160,60,50,.35)}
 .nb .label{font-family:var(--display);font-size:12.5px;letter-spacing:.3em;text-transform:uppercase;color:#7a5f33}
@@ -73,6 +73,7 @@
 .nb p{margin:0;font-style:italic;font-size:clamp(20px,2.4vw,25px);line-height:1.5;color:#3a3127;max-width:36ch}
 .nb .soon{display:inline-flex;align-self:flex-start;margin-top:8px;padding:10px 22px;border:1px solid #9a7a42;border-radius:999px;font-family:var(--display);font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:#5d4824}
 </style>
+<link rel="stylesheet" href="/notebook.css?v=1">
 </head>
 <body>
 <header class="bar">
@@ -88,12 +89,16 @@
   </div>
 </header>
 <main>
-  <section class="nb">
+  <section class="nb nb-index">
     <div class="wrap">
-      <span class="label">The Notebook</span>
-      <h1>Notes in the Margins</h1>
-      <p>Reflections, field notes and works in progress from every Old Ink Records project, each with its own series, starting with the Keeper&rsquo;s Notes from The Art of Record Keeping.</p>
-      <span class="soon">Coming soon</span>
+      <span class="label">Records from the Scriptorium</span>
+      <h1>The Notebook</h1>
+      <p>Reflections, field notes and works in progress from every Old Ink Records project. Each series keeps its own notebook.</p>
+      <div class="nb-layout">
+        <details class="nb-menu" open><summary>Series: <span class="cur">All notes</span></summary>
+        <nav class="filters-nb" role="group" aria-label="Filter by series"><button type="button" aria-pressed="true" data-f="all">All notes</button></nav></details>
+        <ul class="nb-list"><li class="nb-empty">The first note is on its way.</li></ul>
+      </div>
     </div>
   </section>
   <section class="alt" id="letters">
@@ -132,5 +137,6 @@
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e1ec19a78f3d4326ba168d7692701b38"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/nav.js" defer></script>
 <script src="/signup.js" defer></script>
+<script id="nb-filter">document.querySelectorAll(".filters-nb button").forEach(function(b){b.addEventListener("click",function(){var f=b.dataset.f;document.querySelectorAll(".filters-nb button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});document.querySelectorAll(".nb-list li").forEach(function(li){var c=li.querySelector(".nb-card");li.hidden=!!c&&f!=="all"&&c.dataset.series!==f});var m=document.querySelector(".nb-menu");if(m){m.querySelector(".cur").textContent=b.textContent;if(matchMedia("(max-width:760px)").matches)m.open=false}})});(function(){var m=document.querySelector(".nb-menu");if(!m)return;var q=matchMedia("(max-width:760px)");var s=function(){m.open=!q.matches};s();q.addEventListener("change",s)})()</script>
 </body>
 </html>
