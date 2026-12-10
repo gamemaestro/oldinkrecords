@@ -222,3 +222,22 @@ body > footer{position:relative;z-index:2;background:var(--ground,#1a1a1a)}
 .nbk figure.note-img{max-width:540px;margin:2em auto}
 .nbk .note-art{max-width:100%}
 .nbk .follow{font-family:var(--m-head);letter-spacing:.06em}
+/* signature in Cinzel everywhere */
+.nbk .sig .hand{font-family:"Cinzel","Trajan Pro","Times New Roman",serif;font-size:22px;font-weight:600;letter-spacing:.08em;line-height:1.6;color:var(--m-fg)}
+/* Old Ink Records paper: every line of text sits on the ruled lines (36px rhythm); notebook.js snaps blocks to the grid */
+.nbk[data-mode="keeper"]{background-attachment:local}
+.nbk[data-mode="keeper"] .page,.nbk[data-mode="keeper"] .page *{line-height:36px}
+.nbk[data-mode="keeper"] .body{font-size:19px}
+.nbk[data-mode="keeper"] .body p,.nbk[data-mode="keeper"] .body h2,.nbk[data-mode="keeper"] .body figure{margin:0 0 36px}
+.nbk[data-mode="keeper"] h1{line-height:72px;margin:36px 0 0}
+.nbk[data-mode="keeper"] .body h2{font-size:28px}
+.nbk[data-mode="keeper"] .follow a{font-size:19px}
+.nbk[data-mode="keeper"] .meta,.nbk[data-mode="keeper"] .pager small,.nbk[data-mode="keeper"] .on-record .k,.nbk[data-mode="keeper"] .coda .k{line-height:36px}
+.nbk[data-mode="keeper"] .pager span{font-size:18px}
+.nbk[data-mode="keeper"] .underline{margin:0 0 36px;height:36px}
+.nbk[data-mode="keeper"] .on-record{gap:0;padding:0 22px;margin-top:36px}
+.nbk[data-mode="keeper"] .pager{padding-top:0;border-top:0;margin-top:36px}
+.nbk[data-mode="keeper"] .pager a{gap:0}
+.nbk[data-mode="keeper"] .sig{gap:0;margin-top:36px}
+.nbk[data-mode="keeper"] .coda{padding:18px 22px;gap:0}
+.nbk[data-mode="keeper"] .coda .btn-nb{margin-top:6px}
