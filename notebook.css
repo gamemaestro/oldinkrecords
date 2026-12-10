@@ -38,14 +38,14 @@
 ;
   --mono:"Courier Prime","Courier New",Courier,monospace}
 .nbk[data-mode="keeper"]{
-  --m-bg:#17150f; --m-fg:#e6d9c8; --m-dim:#a99c8a; --m-accent:#c9a96e; --m-accent-2:#d8bd8a;
-  --m-line:rgba(201,169,110,.3); --m-card:#211e18;
+  --m-bg:#f7f3eb; --m-fg:#1d1913; --m-dim:#5d5142; --m-accent:#8a6a32; --m-accent-2:#9a7a42;
+  --m-line:rgba(120,96,60,.28); --m-card:#fbf8f2;
   --m-head:"Cinzel","Trajan Pro","Times New Roman",serif; --m-body:Georgia,"Iowan Old Style",serif;
   --m-head-case:uppercase; --m-head-track:.06em; --m-head-weight:600;
-  color-scheme:dark;
-  background-image:radial-gradient(ellipse 60% 50% at 82% 8%,rgba(214,160,80,.16),transparent 70%),
-    repeating-linear-gradient(180deg,transparent 0 37px,rgba(201,169,110,.06) 37px 38px);
+  color-scheme:light;
+  background-image:repeating-linear-gradient(180deg,transparent 0 35px,rgba(120,96,60,.2) 35px 36px);
 }
+.nbk[data-mode="keeper"] .stage::before{content:"";position:absolute;left:max(4px,calc(50% - 400px));top:0;bottom:0;width:1px;background:rgba(160,60,50,.35);pointer-events:none}
 .nbk[data-mode="artist"]{
   --m-bg:#ffffff; --m-fg:#0B132B; --m-dim:#46506e; --m-accent:#df002f; --m-accent-2:#d8f893;
   --m-ice:#b0f5ff; --m-line:rgba(11,19,43,.16); --m-card:#ffffff;
@@ -118,9 +118,6 @@
 .bp .gh{stroke:#1a1a1a;stroke-width:1;opacity:.35;stroke-dasharray:1;stroke-dashoffset:1;animation:nbdraw2 1.7s calc(var(--d,0s) + .25s) cubic-bezier(.55,.1,.25,1) forwards}
 
 /* ---------- keeper: candle glow + ink ---------- */
-.nbk[data-mode="keeper"]::before{content:"";position:absolute;inset:-10% -10% auto auto;width:60vw;height:60vw;max-width:720px;max-height:720px;z-index:0;pointer-events:none;
-  background:radial-gradient(circle,rgba(232,170,80,.22),transparent 62%);animation:flicker 5.5s ease-in-out infinite alternate}
-@keyframes flicker{0%{opacity:.75;transform:scale(1)}30%{opacity:.95}55%{opacity:.7;transform:scale(1.03)}80%{opacity:1}100%{opacity:.82;transform:scale(.99)}}
 .nbk[data-mode="keeper"] .theater{font-family:Georgia,serif;font-style:italic;font-size:20px}
 
 /* ---------- artist: starry strip, fog, bubbles ---------- */
@@ -220,3 +217,8 @@ body > footer{position:relative;z-index:2;background:var(--ground,#1a1a1a)}
 .nbk .on-record{margin-top:30px;padding:18px 22px;border-left:3px solid var(--m-accent-2);display:flex;flex-direction:column;gap:8px}
 .nbk .on-record .k{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--m-dim)}
 .nbk .on-record a{font-size:17px}
+.nbk .on-record.related{border-left-color:var(--m-accent)}
+.nbk mark.gold{background:none;color:var(--m-accent-2);font-weight:600}
+.nbk figure.note-img{max-width:540px;margin:2em auto}
+.nbk .note-art{max-width:100%}
+.nbk .follow{font-family:var(--m-head);letter-spacing:.06em}

@@ -266,3 +266,51 @@ article.essay .thanks{font-size:22px;color:var(--gold-soft)}
   .bar nav{display:none;width:100%;flex-direction:column;align-items:center;gap:0;padding-block:6px 10px;border-top:1px solid var(--hair);margin-top:8px}
   .bar nav.open{display:flex}
 }
+/* ---------- Main nav with About and Scriptorium dropdowns (Dec 10) ---------- */
+.bar nav{align-items:center}
+.dd{position:relative}
+.dd-btn{font:inherit;font-family:var(--display);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--cream-dim);background:none;border:0;min-height:44px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;padding:0}
+.dd-btn::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .25s}
+.dd-btn[aria-expanded="true"]::after{transform:translateY(1px) rotate(-135deg)}
+.dd-btn:hover,.dd-btn[aria-expanded="true"],.dd-btn[data-current]{color:var(--gold)}
+.dd-menu{position:absolute;top:100%;left:-18px;z-index:50;min-width:230px;padding:10px 0;background:#141310;border:1px solid var(--hair);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.45);display:none;flex-direction:column}
+.dd.open .dd-menu{display:flex}
+.dd-menu a{font-family:var(--display);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim);text-decoration:none;padding:0 20px;min-height:44px;display:flex;align-items:center}
+.dd-menu a:hover,.dd-menu a[aria-current="page"]{color:var(--gold);background:rgba(201,169,110,.08)}
+@media (hover:hover) and (min-width:761px){.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:flex}}
+@media (max-width:760px){
+  .dd{width:100%}
+  .dd-btn{width:100%;justify-content:space-between}
+  .dd-menu{position:static;box-shadow:none;border:0;border-left:1px solid var(--hair);border-radius:0;background:none;padding:0 0 8px 14px;min-width:0}
+}
+/* ---------- Scriptorium rooms: left-hand index like the Notebook (Dec 10) ---------- */
+.shelf-layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;padding-block:48px 24px}
+.shelf-index{position:sticky;top:96px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:0;justify-content:flex-start}
+.shelf-index button{border:0;background:none;border-radius:0;padding:0;min-height:40px;display:inline-flex;align-items:center;gap:10px;font-size:14.5px;letter-spacing:.16em;color:var(--cream-dim)}
+.shelf-index button::before{content:"\2726";color:var(--gold);font-size:13px;width:14px;text-align:center}
+.shelf-index button[data-f="all"]::before{content:""}
+.shelf-index button:hover{color:var(--cream)}
+.shelf-index button[aria-pressed="true"]{background:none;color:var(--cream);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}
+.shelf-layout .shelf{min-width:0}
+.shelf-note{color:var(--cream-dim);font-style:italic;max-width:60ch;padding-bottom:48px}
+@media (max-width:760px){.shelf-layout{grid-template-columns:1fr}.shelf-index{position:static;flex-direction:row;flex-wrap:wrap;gap:4px 22px}}
+.shelf-layout .shelf{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+/* ---------- The Commons: its own room, Founder sketchbook + solarpunk greens and blues (Dec 10) ---------- */
+@font-face{font-family:"Courier Prime";font-weight:400;font-display:swap;src:url(/fonts/courier-prime-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Courier Prime";font-weight:700;font-display:swap;src:url(/fonts/courier-prime-latin-700-normal.woff2) format("woff2")}
+main.commons-room{--ground:#f6fbf8;--warm:#ffffff;--card:#ffffff;--cream:#10241c;--cream-dim:#3f5a50;--gold:#00875A;--gold-soft:#0a6aa8;--hair:rgba(0,135,90,.28);
+  --display:"Courier Prime","Courier New",Courier,monospace;
+  color:var(--cream);background-color:#f6fbf8;
+  background-image:radial-gradient(ellipse 60% 40% at 85% 0%,rgba(10,106,168,.10),transparent 70%),radial-gradient(ellipse 50% 40% at 0% 30%,rgba(0,135,90,.10),transparent 70%),
+    linear-gradient(rgba(0,135,90,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,135,90,.05) 1px,transparent 1px);
+  background-size:auto,auto,24px 24px,24px 24px}
+main.commons-room section,main.commons-room .alt,main.commons-room .commons-head{background:transparent}
+main.commons-room .alt{background:rgba(10,106,168,.04)}
+main.commons-room h1,main.commons-room h2,main.commons-room h3{color:#10241c;font-weight:700;letter-spacing:-.01em;text-transform:none}
+main.commons-room .eyebrow{color:#0a6aa8}
+main.commons-room a{color:#00875A}
+main.commons-room .btn{color:#10241c;border-color:#00875A}
+main.commons-room .btn:hover{background:#00875A;color:#fff}
+main.commons-room .c-item{background:#fff;border-color:rgba(0,135,90,.22);box-shadow:0 8px 24px rgba(16,36,28,.06)}
+main.commons-room .c-meta,main.commons-room .sub{color:#3f5a50}
+@media (max-width:760px){.bar nav > a{width:100%}}
