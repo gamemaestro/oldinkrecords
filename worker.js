@@ -10,6 +10,9 @@ export default {
     if (url.hostname.replace(/^www\./, "") === "artofrecordkeeping.com" && url.pathname === "/") {
       return env.ASSETS.fetch(new Request(new URL("/rk-landing", url.origin), request));
     }
+    if (url.pathname === "/ai-policy" || url.pathname === "/ai-policy/") {
+      return Response.redirect(new URL("/creation-policy", url.origin).toString(), 301);
+    }
     if (url.pathname === "/subscribe") {
       if (request.method !== "POST") return Response.redirect(new URL("/#letters", url.origin).toString(), 303);
       try { return await subscribe(request, env, url); }
