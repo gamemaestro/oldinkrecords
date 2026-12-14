@@ -241,3 +241,6 @@ body > footer{position:relative;z-index:2;background:var(--ground,#1a1a1a)}
 .nbk[data-mode="keeper"] .sig{gap:0;margin-top:36px}
 .nbk[data-mode="keeper"] .coda{padding:18px 22px;gap:0}
 .nbk[data-mode="keeper"] .coda .btn-nb{margin-top:6px}
+/* Author line (Dec 14) */
+.nbk .meta .author{color:var(--m-dim)}
+.nb-card .by{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.06em;color:#6b5c46}
