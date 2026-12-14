@@ -9,6 +9,12 @@
     "run_worker_first": [
       "/subscribe",
       "/ai-policy",
+      "/the-art-of-record-keeping",
+      "/the-art-of-record-keeping/",
+      "/art-of-record-keeping",
+      "/art-of-record-keeping/*",
+      "/shows",
+      "/shows/",
       "/"
     ]
   }

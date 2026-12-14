@@ -10,6 +10,9 @@ export default {
     if (url.hostname.replace(/^www\./, "") === "artofrecordkeeping.com" && url.pathname === "/") {
       return env.ASSETS.fetch(new Request(new URL("/rk-landing", url.origin), request));
     }
+    // Moved pages: permanent redirects (Dec 14, 2026). Add a line per old path; folder moves use MOVED_PREFIXES.
+    const moved = redirectFor(url.pathname);
+    if (moved) return Response.redirect(new URL(moved + url.search, url.origin).toString(), 301);
     if (url.pathname === "/ai-policy" || url.pathname === "/ai-policy/") {
       return Response.redirect(new URL("/creation-policy", url.origin).toString(), 301);
     }
@@ -21,6 +24,26 @@ export default {
     return env.ASSETS.fetch(request);
   },
 };
+
+// Exact old path -> new path.
+const MOVED = {
+  "/the-art-of-record-keeping": "/shows/art-of-record-keeping/",
+  "/the-art-of-record-keeping/": "/shows/art-of-record-keeping/",
+  "/shows": "/productions",
+  "/shows/": "/productions",
+};
+// Old folder -> new folder; everything under it keeps its path.
+const MOVED_PREFIXES = [
+  ["/art-of-record-keeping", "/shows/art-of-record-keeping"],
+];
+function redirectFor(path) {
+  if (MOVED[path]) return MOVED[path];
+  for (const [from, to] of MOVED_PREFIXES) {
+    if (path === from) return to + "/";
+    if (path.startsWith(from + "/")) return to + path.slice(from.length);
+  }
+  return null;
+}
 
 async function subscribe(request, env, url) {
   const done = (path) => Response.redirect(new URL(path, url.origin).toString(), 303);
