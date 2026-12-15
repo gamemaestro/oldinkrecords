@@ -7,8 +7,16 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     // artofrecordkeeping.com: the show's own landing page; every other path is served from the site.
-    if (url.hostname.replace(/^www\./, "") === "artofrecordkeeping.com" && url.pathname === "/") {
-      return env.ASSETS.fetch(new Request(new URL("/rk-landing", url.origin), request));
+    // Show domains (Dec 14, 2026): every path 301s to the show on oldinkrecords.com.
+    // /prologue and /ep-N go to that episode; /keepers goes to the kit; anything else to the show page.
+    // The old landing page (rk-landing.html) is kept in the repo but no longer served here.
+    const host = url.hostname.replace(/^www\./, "");
+    if (SHOW_DOMAINS.includes(host)) {
+      const p = url.pathname.replace(/\/+$/, "");
+      let to = "/shows/art-of-record-keeping/";
+      if (/^\/(prologue|ep-\d{1,2})$/.test(p)) to = "/shows/art-of-record-keeping" + p;
+      else if (p === "/keepers") to = "/keepers";
+      return Response.redirect("https://oldinkrecords.com" + to + url.search, 301);
     }
     // Moved pages: permanent redirects (Dec 14, 2026). Add a line per old path; folder moves use MOVED_PREFIXES.
     const moved = redirectFor(url.pathname);
@@ -25,10 +33,13 @@ export default {
   },
 };
 
+const SHOW_DOMAINS = ["artofrecordkeeping.com", "theartofrecordkeeping.com"];
+
 // Exact old path -> new path.
 const MOVED = {
   "/the-art-of-record-keeping": "/shows/art-of-record-keeping/",
   "/the-art-of-record-keeping/": "/shows/art-of-record-keeping/",
+  "/rk-landing": "/shows/art-of-record-keeping/",
   "/shows": "/productions",
   "/shows/": "/productions",
 };
