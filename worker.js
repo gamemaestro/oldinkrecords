@@ -42,6 +42,14 @@ const MOVED = {
   "/rk-landing": "/shows/art-of-record-keeping/",
   "/shows": "/productions",
   "/shows/": "/productions",
+  // Dec 15, 2026: season cut from 14 Parts to 7; old Part pages point to the Part that now holds them.
+  "/shows/art-of-record-keeping/ep-8": "/shows/art-of-record-keeping/ep-4",
+  "/shows/art-of-record-keeping/ep-9": "/shows/art-of-record-keeping/ep-4",
+  "/shows/art-of-record-keeping/ep-10": "/shows/art-of-record-keeping/ep-5",
+  "/shows/art-of-record-keeping/ep-11": "/shows/art-of-record-keeping/ep-5",
+  "/shows/art-of-record-keeping/ep-12": "/shows/art-of-record-keeping/ep-6",
+  "/shows/art-of-record-keeping/ep-13": "/shows/art-of-record-keeping/ep-7",
+  "/shows/art-of-record-keeping/ep-14": "/shows/art-of-record-keeping/ep-7",
 };
 // Old folder -> new folder; everything under it keeps its path.
 const MOVED_PREFIXES = [
