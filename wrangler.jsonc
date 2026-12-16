@@ -17,13 +17,7 @@
       "/keepers",
       "/shows",
       "/shows/",
-      "/shows/art-of-record-keeping/ep-8",
-      "/shows/art-of-record-keeping/ep-9",
-      "/shows/art-of-record-keeping/ep-10",
-      "/shows/art-of-record-keeping/ep-11",
-      "/shows/art-of-record-keeping/ep-12",
-      "/shows/art-of-record-keeping/ep-13",
-      "/shows/art-of-record-keeping/ep-14",
+      "/shows/art-of-record-keeping/ep-*",
       "/"
     ]
   }

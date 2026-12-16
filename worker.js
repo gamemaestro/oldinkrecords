@@ -29,6 +29,12 @@ export default {
       try { return await subscribe(request, env, url); }
       catch { return Response.redirect(new URL("/subscribe-error", url.origin).toString(), 303); }
     }
+    // Episodes not yet released have no page: send visitors to the show page instead of a 404 (temporary redirect).
+    if (/^\/shows\/art-of-record-keeping\/ep-\d+\/?$/.test(url.pathname)) {
+      const res = await env.ASSETS.fetch(request);
+      if (res.status === 404) return Response.redirect(new URL("/shows/art-of-record-keeping/", url.origin).toString(), 302);
+      return res;
+    }
     return env.ASSETS.fetch(request);
   },
 };
