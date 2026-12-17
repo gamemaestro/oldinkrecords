@@ -1,11 +1,14 @@
 // Old Ink Records: static site plus an in-house email list.
 // POST /subscribe stores the address in Jacks's own Google Sheet (via Apps Script).
 // Secrets (Cloudflare dashboard, type Secret): SHEET_URL, SHEET_TOKEN.
+// Keeper's Kit delivery (Dec 17, 2026): POST /stripe/webhook emails each buyer their download links via Resend.
+// Secrets: STRIPE_WEBHOOK_SECRET (whsec_...), RESEND_API_KEY (re_...). Optional: KIT_PAYMENT_LINK (plink_...).
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,253}\.[^\s@]{2,}$/;
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === "/stripe/webhook") return stripeWebhook(request, env, ctx);
     // artofrecordkeeping.com: the show's own landing page; every other path is served from the site.
     // Show domains (Dec 14, 2026): every path 301s to the show on oldinkrecords.com.
     // /prologue and /ep-N go to that episode; /keepers goes to the kit; anything else to the show page.
@@ -111,4 +114,110 @@ async function subscribe(request, env, url) {
   if (text.includes('"ok":false')) return fail("rejected");
   if (/<html/i.test(text)) return fail("google-" + res.status);
   return fail("status-" + res.status);
+}
+
+// ---------- Keeper's Kit delivery: Stripe webhook -> Resend email ----------
+const KIT = {
+  page: "https://oldinkrecords.com/keepers-thank-you-7f3a",
+  kit: "https://oldinkrecords.com/kit/keepers-kit-2027-8f2c.pdf",
+  journal: "https://oldinkrecords.com/kit/keepers-journal-season-one-8f2c.pdf",
+};
+
+async function stripeWebhook(request, env, ctx) {
+  if (request.method !== "POST") return new Response("Method not allowed", { status: 405 });
+  if (!env.STRIPE_WEBHOOK_SECRET || !env.RESEND_API_KEY) return new Response("Not configured", { status: 503 });
+  const body = await request.text();
+  const ok = await verifyStripe(body, request.headers.get("stripe-signature") || "", env.STRIPE_WEBHOOK_SECRET.trim());
+  if (!ok) return new Response("Bad signature", { status: 400 });
+  let event;
+  try { event = JSON.parse(body); } catch { return new Response("Bad JSON", { status: 400 }); }
+  const types = ["checkout.session.completed", "checkout.session.async_payment_succeeded"];
+  if (!types.includes(event.type)) return new Response("Ignored", { status: 200 });
+  const s = event.data && event.data.object || {};
+  // Only the Keeper's Kit link, and only once paid (a 100%-off test checkout counts as no_payment_required).
+  if (env.KIT_PAYMENT_LINK && s.payment_link !== env.KIT_PAYMENT_LINK.trim()) return new Response("Other product", { status: 200 });
+  if (!["paid", "no_payment_required"].includes(s.payment_status)) return new Response("Not paid yet", { status: 200 });
+  const email = ((s.customer_details && s.customer_details.email) || s.customer_email || "").trim().toLowerCase();
+  if (!EMAIL.test(email)) return new Response("No email", { status: 200 });
+  const name = ((s.customer_details && s.customer_details.name) || "").trim().split(/\s+/)[0] || "";
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      "authorization": "Bearer " + env.RESEND_API_KEY.trim(),
+      "content-type": "application/json",
+      "idempotency-key": "kit-" + s.id,
+    },
+    body: JSON.stringify({
+      from: (env.MAIL_FROM || "Old Ink Records <keepers@oldinkrecords.com>").trim(),
+      to: [email],
+      reply_to: (env.MAIL_REPLY_TO || "info@oldinkrecords.com").trim(),
+      subject: "Your Keeper's Kit is here",
+      html: kitEmailHtml(name),
+      text: kitEmailText(name),
+    }),
+  });
+  if (!res.ok) return new Response("Email failed: " + res.status, { status: 502 }); // Stripe retries
+  // Keep a buyer list in the Sheet for the January Year in Review (best effort, never blocks delivery).
+  if (env.SHEET_URL && env.SHEET_TOKEN && ctx) {
+    ctx.waitUntil(fetch(env.SHEET_URL.trim(), {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ token: env.SHEET_TOKEN.trim(), email, source: "kit-buyer" }).toString(),
+    }).catch(() => {}));
+  }
+  return new Response("Sent", { status: 200 });
+}
+
+async function verifyStripe(body, header, secret) {
+  const parts = Object.create(null); const v1 = [];
+  for (const kv of header.split(",")) {
+    const i = kv.indexOf("="); if (i < 0) continue;
+    const k = kv.slice(0, i).trim(), v = kv.slice(i + 1).trim();
+    if (k === "v1") v1.push(v); else parts[k] = v;
+  }
+  const t = Number(parts.t);
+  if (!t || !v1.length || Math.abs(Date.now() / 1000 - t) > 300) return false;
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(t + "." + body)));
+  const hex = [...mac].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return v1.some((sig) => {
+    if (sig.length !== hex.length) return false;
+    let d = 0; for (let i = 0; i < hex.length; i++) d |= hex.charCodeAt(i) ^ sig.charCodeAt(i);
+    return d === 0;
+  });
+}
+
+function kitEmailText(name) {
+  return `${name ? "Hi " + name + "," : "Hello,"}
+
+Thank you for keeping your record with us. Your Keeper's Kit is ready.
+
+The Keeper's Kit 2027 (workbook): ${KIT.kit}
+The Keeper's Journal, Season One: ${KIT.journal}
+
+Both files, plus your quiz results if you took the quiz, are also here:
+${KIT.page}
+
+Save both files to your device so they're yours for good. They're printable and fillable.
+
+Your Year in Review and Life Review arrive by email the first week of January.
+
+Old Ink Records
+oldinkrecords.com`;
+}
+
+function kitEmailHtml(name) {
+  const hi = name ? "Hi " + name.replace(/[<>&"]/g, "") + "," : "Hello,";
+  const btn = (href, label) => `<a href="${href}" style="display:inline-block;background:#00875A;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:999px;margin:6px 0">${label}</a>`;
+  return `<!doctype html><html><body style="margin:0;background:#f6f3ec;font-family:Georgia,'Times New Roman',serif;color:#1d1913">
+<div style="max-width:560px;margin:0 auto;padding:32px 22px">
+<p style="font-family:Arial,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8a6a32;margin:0 0 18px">Old Ink Records</p>
+<h1 style="font-size:28px;font-weight:normal;margin:0 0 18px">Your Keeper's Kit is here</h1>
+<p style="font-size:17px;line-height:1.6">${hi}</p>
+<p style="font-size:17px;line-height:1.6">Thank you for keeping your record with us. Your kit is ready to download.</p>
+<p>${btn(KIT.kit, "Download the Keeper's Kit 2027")}<br>${btn(KIT.journal, "Download the Keeper's Journal")}</p>
+<p style="font-size:16px;line-height:1.6">Both files, plus your quiz results if you took the quiz, also live on <a href="${KIT.page}" style="color:#8a6a32">your download page</a>. Save both to your device so they're yours for good. They're printable and fillable.</p>
+<p style="font-size:16px;line-height:1.6">Your Year in Review and Life Review arrive by email the first week of January.</p>
+<p style="font-size:16px;line-height:1.6;margin-top:28px">Old Ink Records<br><a href="https://oldinkrecords.com" style="color:#8a6a32">oldinkrecords.com</a></p>
+</div></body></html>`;
 }
