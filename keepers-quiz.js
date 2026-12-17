@@ -18,7 +18,7 @@
     { l: "D", name: "The Ledger Keeper", one: "You think in lists and numbers.", how: "Checklists, trackers and counts are your language. Small marks made every day add up to a clear pattern.", start: "the Monthly Tracker, Life Admin Records and the quarterly pattern review." }
   ];
   var $ = function (id) { return document.getElementById(id); };
-  var answers = [], i = 0;
+  var answers = [], i = 0, last = null;
   var card = $("qcard"), res = $("result");
 
   function render() {
@@ -51,6 +51,8 @@
     $("rblend").textContent = c[order[1]] >= 2 && c[order[1]] > c[order[2]] ? "Your second style is " + second.name + ". " + second.one + " Most people are a blend, so borrow from it too." : "";
     $("rstart").textContent = top.start.charAt(0).toUpperCase() + top.start.slice(1);
     res.setAttribute("data-style", top.l);
+    last = { l: top.l, second: (c[order[1]] >= 2 && c[order[1]] > c[order[2]]) ? second.l : "", date: new Date().toISOString().slice(0, 10) };
+    try { localStorage.setItem("oir-keepers-quiz", JSON.stringify(last)); } catch (e) {}
     card.hidden = true; res.hidden = false;
     res.classList.remove("swap"); void res.offsetWidth; res.classList.add("swap");
     res.focus({ preventScroll: true });
@@ -65,7 +67,7 @@
   });
 
   // optional signup, same list and endpoint as signup.js; stays on the page
-  var URL = "https://script.google.com/macros/s/AKfycbz01nViowjc9N7eZTjMwOLN-APJ-CNUNJGU0elmTdNUSYshCjPs_N9NF_NjbFGss2E/exec";
+  var SHEET = "https://script.google.com/macros/s/AKfycbz01nViowjc9N7eZTjMwOLN-APJ-CNUNJGU0elmTdNUSYshCjPs_N9NF_NjbFGss2E/exec";
   var TOKEN = "ba13c2f44403906047db03d48bbf3b407770d520ba666f2e";
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   $("qsignup").addEventListener("submit", function (e) {
@@ -75,9 +77,49 @@
     var email = (f.email.value || "").trim().toLowerCase();
     if (!EMAIL.test(email)) { msg.textContent = "That email address doesn\u2019t look right. Try again?"; return; }
     btn.disabled = true; btn.textContent = "Joining\u2026";
-    fetch(URL, { method: "POST", mode: "no-cors", body: new URLSearchParams({ token: TOKEN, email: email, source: "quiz-" + (res.getAttribute("data-style") || "x") }) })
+    fetch(SHEET, { method: "POST", mode: "no-cors", body: new URLSearchParams({ token: TOKEN, email: email, source: "quiz-" + (res.getAttribute("data-style") || "x") }) })
       .then(function () { f.hidden = true; msg.innerHTML = "<b>You\u2019re in.</b> Welcome to The Notebook."; })
       .catch(function () { btn.disabled = false; btn.textContent = "Join The Notebook"; msg.textContent = "Something went wrong. Please try again."; });
+  });
+
+  // Download a results card (PNG) so the visitor keeps their own record
+  function wrap(ctx, text, x, y, maxW, lh) {
+    var words = text.split(" "), line = "";
+    for (var n = 0; n < words.length; n++) {
+      var t = line ? line + " " + words[n] : words[n];
+      if (ctx.measureText(t).width > maxW && line) { ctx.fillText(line, x, y); line = words[n]; y += lh; } else line = t;
+    }
+    ctx.fillText(line, x, y); return y + lh;
+  }
+  $("qsave").addEventListener("click", function () {
+    if (!last) return;
+    var st = S["ABCD".indexOf(last.l)], W = 1080, H = 1350;
+    var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    var x = cv.getContext("2d");
+    var g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#ffffff"); g.addColorStop(1, "#eef6f2");
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.strokeStyle = "rgba(120,96,60,.12)"; x.lineWidth = 2;
+    for (var y = 60; y < H; y += 54) { x.beginPath(); x.moveTo(0, y); x.lineTo(W, y); x.stroke(); }
+    x.fillStyle = "#8a6a32"; x.font = "500 26px 'IBM Plex Mono', monospace";
+    x.fillText("MY RECORD KEEPING STYLE  \u00b7  " + last.date, 90, 140);
+    var lg = x.createLinearGradient(90, 190, 250, 350); lg.addColorStop(0, "#c9a96e"); lg.addColorStop(1, "#00875A");
+    x.fillStyle = lg; x.beginPath(); if (x.roundRect) x.roundRect(90, 190, 160, 160, 40); else x.rect(90, 190, 160, 160); x.fill();
+    x.fillStyle = "#fff"; x.font = "600 96px Cinzel, serif"; x.textAlign = "center"; x.fillText(st.l, 170, 305); x.textAlign = "left";
+    x.fillStyle = "#1d1913"; x.font = "600 64px Cinzel, serif"; x.fillText(st.name, 290, 270);
+    x.fillStyle = "#5d5142"; x.font = "italic 36px Newsreader, Georgia, serif"; x.fillText(st.one, 292, 325);
+    x.fillStyle = "#1d1913"; x.font = "38px Newsreader, Georgia, serif";
+    var yy = wrap(x, st.how, 90, 460, 900, 56);
+    if (last.second) { var s2 = S["ABCD".indexOf(last.second)]; x.fillStyle = "#5d5142"; x.font = "32px Newsreader, Georgia, serif"; yy = wrap(x, "Second style: " + s2.name + ". " + s2.one, 90, yy + 20, 900, 48); }
+    x.fillStyle = "#00875A"; x.font = "500 26px 'IBM Plex Mono', monospace"; x.fillText("IN THE KEEPER\u2019S KIT, START WITH", 90, yy + 60);
+    x.fillStyle = "#1d1913"; x.font = "34px Newsreader, Georgia, serif";
+    wrap(x, st.start.charAt(0).toUpperCase() + st.start.slice(1), 90, yy + 115, 900, 50);
+    x.fillStyle = "#8a6a32"; x.font = "600 30px Cinzel, serif"; x.fillText("OLD INK RECORDS", 90, H - 110);
+    x.fillStyle = "#5d5142"; x.font = "500 24px 'IBM Plex Mono', monospace"; x.fillText("OLDINKRECORDS.COM/KEEPERS-QUIZ", 90, H - 70);
+    cv.toBlob(function (b) {
+      var a = document.createElement("a"); a.href = URL.createObjectURL(b);
+      a.download = "my-record-keeping-style-" + st.name.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "") + ".png";
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    }, "image/png");
   });
 
   render();

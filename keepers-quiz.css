@@ -48,3 +48,5 @@
 @media (max-width:520px){.kk .qopt{font-size:16.5px}.kk .rletter{width:62px;height:62px;font-size:32px}}
 @media (prefers-reduced-motion:reduce){.kk .swap{animation:none}}
 @media (max-width:520px){.kk .quiz-hero{padding-block:22px 64px}.kk .quiz-title{font-size:28px;margin:6px auto 8px}.kk .quiz-dek{font-size:17px;margin-bottom:18px}.kk .qq{font-size:21px;margin-bottom:14px}.kk .qopt{min-height:52px;padding:10px 14px}}
+.kk .rkeep{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.kk .rkeep p{margin:0 0 10px}
