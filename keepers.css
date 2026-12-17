@@ -171,3 +171,10 @@ body.kk-page > footer{background:#0f0e0c}
 .kk h1,.kk h2,.kk h3,.kk p,.kk .k,.kk .dek,.kk .subhead{text-align:inherit}
 .kk h1,.kk h2,.kk .k,.kk p,.kk .dek{margin-left:0;margin-right:0}
 .kk .hero > .wrap:not(.hero-grid){display:block}
+/* Dec 17: quiz teaser styles */
+.kk .styles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kk .styles li{display:flex;flex-direction:column;gap:2px;padding:18px 20px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 24px rgba(40,30,10,.06)}
+.kk .styles b{font-family:var(--head);font-size:28px;color:var(--gold-2);line-height:1}
+.kk .styles span{font-family:var(--head);font-weight:600;font-size:17px;margin-top:6px}
+.kk .styles em{font-size:15.5px;color:var(--dim)}
+@media (max-width:420px){.kk .styles{grid-template-columns:1fr}}
