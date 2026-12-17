@@ -105,7 +105,7 @@ async function subscribe(request, env, url) {
   } catch { return fail("network"); }
   if (text.includes('"ok":true')) {
     const next = (form.get("next") || "").toString();
-    return done(next === "/thank-you-solarpunk-bc96e9fad332" ? next : "/subscribed");
+    return done(["/thank-you-solarpunk-bc96e9fad332", "/keepers-sample-4d2a"].includes(next) ? next : "/subscribed");
   }
   if (text.includes('unauthorized')) return fail("token");
   if (text.includes('"ok":false')) return fail("rejected");
