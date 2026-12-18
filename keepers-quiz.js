@@ -12,7 +12,7 @@
     ["Which line sounds most like you?", ["\u201cLet me write that down.\u201d", "\u201cLet me tell you what happened.\u201d", "\u201cYou have to see this.\u201d", "\u201cLet me check the numbers.\u201d"]]
   ];
   var S = [
-    { l: "A", name: "The Scribe", one: "You think in words.", how: "Short written entries suit you best. A few honest sentences a day will build a record you can read back for years.", start: "the Daily Page, the Personal Changelog and the Keeper\u2019s Journal." },
+    { l: "A", name: "The Scribe", one: "You think in words.", how: "Short written entries suit you best. A few honest sentences a day will build a record you can read back for years.", start: "the Daily Page, the Personal Log and the Keeper\u2019s Journal." },
     { l: "B", name: "The Herald", one: "You think out loud.", how: "Your record lives in your voice. Record a two-minute voice memo or video at the end of the day, then log it so you can find it later.", start: "the Voice and Video Log, and the monthly check-in (say it out loud, then jot the headlines)." },
     { l: "C", name: "The Illuminator", one: "You think in pictures.", how: "Photos, sketches and color carry your memory. Choose a few images each month that tell the true story, and caption them.", start: "This Month in Nine Pictures, and the Journal\u2019s photo and map prompts." },
     { l: "D", name: "The Ledger Keeper", one: "You think in lists and numbers.", how: "Checklists, trackers and counts are your language. Small marks made every day add up to a clear pattern.", start: "the Monthly Tracker, Life Admin Records and the quarterly pattern review." }
