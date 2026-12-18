@@ -200,7 +200,7 @@ ${KIT.page}
 
 Save both files to your device so they're yours for good. They're printable and fillable.
 
-Your Year in Review and Life Review arrive by email the first week of January.
+Your Last Year in Review and Life Review arrive by email the first week of January.
 
 Old Ink Records
 oldinkrecords.com`;
@@ -217,7 +217,7 @@ function kitEmailHtml(name) {
 <p style="font-size:17px;line-height:1.6">Thank you for keeping your record with us. Your kit is ready to download.</p>
 <p>${btn(KIT.kit, "Download the Keeper's Kit 2027")}<br>${btn(KIT.journal, "Download the Keeper's Journal")}</p>
 <p style="font-size:16px;line-height:1.6">Both files, plus your quiz results if you took the quiz, also live on <a href="${KIT.page}" style="color:#8a6a32">your download page</a>. Save both to your device so they're yours for good. They're printable and fillable.</p>
-<p style="font-size:16px;line-height:1.6">Your Year in Review and Life Review arrive by email the first week of January.</p>
+<p style="font-size:16px;line-height:1.6">Your Last Year in Review and Life Review arrive by email the first week of January.</p>
 <p style="font-size:16px;line-height:1.6;margin-top:28px">Old Ink Records<br><a href="https://oldinkrecords.com" style="color:#8a6a32">oldinkrecords.com</a></p>
 </div></body></html>`;
 }

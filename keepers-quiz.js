@@ -1,4 +1,4 @@
-// Free record keeping style quiz. Runs in the browser; answers are not stored or sent.
+// The Keeper's Style quiz (free). Runs in the browser; answers are not stored or sent.
 // Only the optional email signup at the end is sent, to Old Ink Records' own list (same as signup.js).
 (function () {
   var Q = [
@@ -8,14 +8,14 @@
     ["In school, your notes looked like", ["Full sentences", "Not much. You remembered what you heard", "Arrows, doodles and color", "Outlines and bullet points"]],
     ["You\u2019re lost in a new city. You\u2019d rather have", ["Written directions", "Someone on the phone talking you through it", "A map", "A list of turns and distances"]],
     ["After a hard week, what helps you make sense of it?", ["Writing it out", "Talking it through", "Replaying alternate endings and scenarios in your head", "Cleaning up and getting organized"]],
-    ["In an emergency evacuation from your home, what do you grab first?", ["Letters and journals", "Recordings and videos of the people you love", "Photos and art", "Important documents"]],
+    ["In an emergency evacuation from your home, what do you grab first?", ["Letters and journals", "Computers, hard drives and other digital records", "Photos and art", "Important documents"]],
     ["Which line sounds most like you?", ["\u201cLet me write that down.\u201d", "\u201cLet me tell you what happened.\u201d", "\u201cYou have to see this.\u201d", "\u201cLet me check the numbers.\u201d"]]
   ];
   var S = [
     { l: "A", name: "The Scribe", one: "You think in words.", how: "Short written entries suit you best. A few honest sentences a day will build a record you can read back for years.", start: "the Daily Page, the Personal Log and the Keeper\u2019s Journal." },
     { l: "B", name: "The Herald", one: "You think out loud.", how: "Your record lives in your voice. Record a two-minute voice memo or video at the end of the day, then log it so you can find it later.", start: "the Voice and Video Log, and the monthly check-in (say it out loud, then jot the headlines)." },
     { l: "C", name: "The Illuminator", one: "You think in pictures.", how: "Photos, sketches and color carry your memory. Choose a few images each month that tell the true story, and caption them.", start: "This Month in Nine Pictures, and the Journal\u2019s photo and map prompts." },
-    { l: "D", name: "The Ledger Keeper", one: "You think in lists and numbers.", how: "Checklists, trackers and counts are your language. Small marks made every day add up to a clear pattern.", start: "the Monthly Tracker, Life Admin Records and the quarterly pattern review." }
+    { l: "D", name: "The Ledger Keeper", one: "You think in lists and numbers.", how: "Checklists, trackers and counts are your language. Small marks made every day add up to a clear pattern.", start: "the Monthly Tracker, Life Admin Records and the Regular Pattern Reviews." }
   ];
   var $ = function (id) { return document.getElementById(id); };
   var answers = [], i = 0, last = null;
@@ -102,7 +102,7 @@
     x.strokeStyle = "rgba(120,96,60,.12)"; x.lineWidth = 2;
     for (var y = 60; y < H; y += 54) { x.beginPath(); x.moveTo(0, y); x.lineTo(W, y); x.stroke(); }
     x.fillStyle = "#8a6a32"; x.font = "500 26px 'IBM Plex Mono', monospace";
-    x.fillText("MY RECORD KEEPING STYLE  \u00b7  " + last.date, 90, 140);
+    x.fillText("MY KEEPER\u2019S STYLE  \u00b7  " + last.date, 90, 140);
     var lg = x.createLinearGradient(90, 190, 250, 350); lg.addColorStop(0, "#c9a96e"); lg.addColorStop(1, "#00875A");
     x.fillStyle = lg; x.beginPath(); if (x.roundRect) x.roundRect(90, 190, 160, 160, 40); else x.rect(90, 190, 160, 160); x.fill();
     x.fillStyle = "#fff"; x.font = "600 96px Cinzel, serif"; x.textAlign = "center"; x.fillText(st.l, 170, 305); x.textAlign = "left";
