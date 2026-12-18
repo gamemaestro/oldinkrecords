@@ -103,7 +103,7 @@
     for (var y = 60; y < H; y += 54) { x.beginPath(); x.moveTo(0, y); x.lineTo(W, y); x.stroke(); }
     x.fillStyle = "#8a6a32"; x.font = "500 26px 'IBM Plex Mono', monospace";
     x.fillText("MY KEEPER\u2019S STYLE  \u00b7  " + last.date, 90, 140);
-    var COL = { A: ["#C9DDF0", "#3E6A96"], B: ["#F2C6BE", "#A84B3F"], C: ["#F5E3A6", "#8C6A12"], D: ["#C8E2C4", "#3F7A4A"] }[last.l];
+    var COL = { A: ["#C8E2C4", "#3F7A4A"], B: ["#BFDDF2", "#2F6E9A"], C: ["#D3D0EE", "#4B4790"], D: ["#F2C2BC", "#A8433A"] }[last.l];
     x.fillStyle = COL[0]; x.beginPath(); if (x.roundRect) x.roundRect(90, 190, 160, 160, 40); else x.rect(90, 190, 160, 160); x.fill();
     x.fillStyle = COL[1]; x.font = "600 96px Cinzel, serif"; x.textAlign = "center"; x.fillText(st.l, 170, 305); x.textAlign = "left";
     x.fillStyle = "#1d1913"; x.font = "600 64px Cinzel, serif"; x.fillText(st.name, 290, 270);
