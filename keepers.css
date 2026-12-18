@@ -290,3 +290,18 @@ body.kk-page > footer{background:#0f0e0c}
 .kk .mission .sig{margin-top:22px;font-family:var(--head);font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:13px;color:var(--gold)}
 .kk .mission .wrap{text-align:center}
 .kk .mission .wrap p,.kk .mission .wrap .k{margin-left:auto;margin-right:auto}
+/* Dec 18: painted hero + photo quiz card */
+.kk .desk-img{margin:0 auto;max-width:600px;width:100%;aspect-ratio:1/1;border-radius:28px;overflow:hidden;
+  box-shadow:0 1px 0 rgba(0,0,0,.04),0 26px 56px rgba(10,60,50,.18),0 0 70px rgba(0,135,90,.10)}
+.kk .desk-img img{display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:900px){.kk .desk-img{max-width:460px}}
+.kk .morph-card.photos{width:min(100%,420px);background:#f3efe6;box-shadow:0 22px 48px rgba(10,60,50,.16)}
+.kk .morph-card.photos::before{display:none}
+.kk .morph-card .mi{position:absolute;inset:0;margin:0;opacity:0;animation:kk-photo calc(var(--n,9)*3.2s) infinite;animation-delay:calc(var(--i)*3.2s)}
+.kk .morph-card .mi img{width:100%;height:100%;object-fit:cover;display:block}
+.kk .morph-card .mi figcaption{position:absolute;left:14px;bottom:14px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.88);
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);backdrop-filter:blur(6px)}
+@keyframes kk-photo{0%{opacity:0}2.5%,11.1%{opacity:1}13.6%,100%{opacity:0}}
+.kk .illus-credit{text-align:center;margin:28px 0 36px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
+.kk .illus-credit a{color:var(--dim)}
+@media (prefers-reduced-motion:reduce){.kk .morph-card .mi{animation:none}.kk .morph-card .mi:first-child{opacity:1}}
