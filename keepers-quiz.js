@@ -3,7 +3,7 @@
 (function () {
   var Q = [
     ["After a great day, how do you want to remember it?", ["Write it down", "Tell someone, or record a voice note", "Take photos or review old ones", "Cross it off on a calendar or planner, or mark it in a tracker"]],
-    ["The notes app on your phone is mostly full of", ["Random thoughts and writings", "Voice memos and videos", "Screenshots and photos", "Lists, passwords, recipes and to-dos"]],
+    ["The notes app on your phone is mostly full of", ["Random thoughts and writings", "Voice memos and videos", "Screenshots and photos", "Lists, recipes and to-dos"]],
     ["You want to remember how to make a family recipe. You", ["Write out the steps", "Ask someone to walk you through it, or film them", "Picture how it looks at each stage", "Make a numbered checklist with amounts"]],
     ["In school, your notes looked like", ["Full sentences", "Not much. You remembered what you heard", "Arrows, doodles and color", "Outlines and bullet points"]],
     ["You\u2019re lost in a new city. You\u2019d rather have", ["Written directions", "Someone on the phone talking you through it", "A map", "A list of turns and distances"]],
