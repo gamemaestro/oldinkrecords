@@ -10,7 +10,8 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/style.css?v=5">
-<link rel="stylesheet" href="/keepers.css?v=1">
+<link rel="stylesheet" href="/keepers.css?v=2">
+<link rel="stylesheet" href="/keepers-quiz.css?v=2">
 <script>document.documentElement.classList.add('js-anim')</script>
 </head>
 <body class="kk-page">
@@ -44,7 +45,52 @@
     <div class="wrap" style="max-width:760px">
       <div class="k">Welcome, Keeper</div>
       <h1>Get Ready to Document Your World</h1>
-      <p class="dek" style="max-width:40ch">Find your Keeper&rsquo;s Kit below.</p>
+      <p class="dek" style="max-width:44ch">Two steps, about five minutes.</p>
+      <ol class="ty-steps">
+        <li><b>Take the quiz.</b> Eight quick questions show you your record keeping style and which pages of the Kit to open first.</li>
+        <li><b>Download your Kit.</b> Your files are below the quiz, ready when you are.</li>
+      </ol>
+      <p class="fine"><a href="#downloads">Already took the quiz? Skip to your downloads &darr;</a></p>
+
+      <div class="ty-quiz">
+        <div class="qcard glass" id="qcard" aria-live="polite">
+          <div class="qtop"><span class="qcount" id="qcount">Question 1 of 8</span><button class="qback" id="qback" type="button" hidden>&larr; Back</button></div>
+          <div class="qbar"><span id="qbar"></span></div>
+          <h2 class="qq" id="qq"></h2>
+          <div class="qopts" id="qopts" role="group" aria-labelledby="qq"></div>
+          <p class="qhint">Pick the one that sounds most like you, even if more than one fits.</p>
+        </div>
+
+        <div class="result glass" id="result" hidden tabindex="-1">
+          <div class="k">Your record keeping style</div>
+          <div class="rhead"><span class="rletter" id="rletter"></span><div><h2 class="rname" id="rname"></h2><p class="rone" id="rone"></p></div></div>
+          <p class="rhow" id="rhow"></p>
+          <p class="rblend" id="rblend"></p>
+          <div class="rstart"><div class="k">In your Keeper&rsquo;s Kit, start with</div><p id="rstart"></p></div>
+          <div class="rnext">
+            <div class="k">Your next step</div>
+            <p>Download your Keeper&rsquo;s Kit below and open it to the pages above. Fill in one page today, while your style is fresh.</p>
+            <a class="btn-k" href="#downloads">Go to My Downloads</a>
+          </div>
+          <div class="rkeep">
+            <p><b>Keep the record.</b> Save your results so you can come back to them.</p>
+            <button class="btn-k ghost" id="qsave" type="button">Download My Results</button>
+          </div>
+          <div class="rjoin">
+            <p><b>Keep going.</b> Get notes on documenting your world, your way.</p>
+            <form class="qsignup" id="qsignup">
+              <label for="q-email" class="sr-only">Email address</label>
+              <input id="q-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+              <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+              <button class="btn-k" type="submit">Join The Notebook</button>
+            </form>
+            <p class="fine" id="qmsg">You&rsquo;ll join The Notebook. Unsubscribe anytime. <a href="/privacy">Privacy</a></p>
+          </div>
+          <button class="qretake" id="qretake" type="button">Retake the quiz</button>
+        </div>
+      </div>
+
+      <h2 id="downloads" class="ty-dl">Your Downloads</h2>
       <div style="margin:30px 0 8px;padding:24px 26px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 14px 30px rgba(40,30,10,.08)">
         <div class="k" style="color:var(--green)">Ready now &middot; 1 of 2</div>
         <h2 style="font-size:26px;margin:6px 0 8px">The Keeper&rsquo;s Kit</h2>
@@ -58,14 +104,6 @@
         <a class="btn-k" href="/kit/keepers-journal-season-one-8f2c.pdf" download>Download the Journal</a>
       </div>
       <p class="fine" style="margin-top:14px">Save both files somewhere you&rsquo;ll find them again.</p>
-      <div id="mystyle" hidden style="margin:22px 0 8px;padding:24px 26px;border-radius:22px;background:#f3faf6;border:1px solid rgba(0,135,90,.2)">
-        <div class="k">Your record keeping style</div>
-        <h2 style="font-size:26px;margin:6px 0 4px" id="ms-name"></h2>
-        <p style="color:var(--dim);font-style:italic;margin:0 0 8px" id="ms-one"></p>
-        <p style="margin:0"><b>Start with:</b> <span id="ms-start"></span></p>
-      </div>
-      <p id="ms-none" hidden style="margin-top:18px">Not sure where to start? <a href="/keepers-quiz">Take the free quiz</a> to find your record keeping style.</p>
-      <script>(function(){var S={A:["The Scribe","You think in words.","the Daily Page, the Personal Log and the Keeper\u2019s Journal."],B:["The Herald","You think out loud.","the Voice and Video Log, and the monthly check-in."],C:["The Illuminator","You think in pictures.","This Month in Nine Pictures, and the Journal\u2019s photo and map prompts."],D:["The Ledger Keeper","You think in lists and numbers.","the Monthly Tracker, Life Admin Records and the quarterly pattern review."]};var r=null;try{r=JSON.parse(localStorage.getItem("oir-keepers-quiz")||"null")}catch(e){}if(r&&S[r.l]){var t=S[r.l];document.getElementById("ms-name").textContent=t[0];document.getElementById("ms-one").textContent=t[1];document.getElementById("ms-start").textContent=t[2];document.getElementById("mystyle").hidden=false;}else{document.getElementById("ms-none").hidden=false;}})();</script>
       <h2 style="font-size:24px;margin-top:40px">What Happens Next</h2>
       <p>The 2026 Year in Review and the Life Review arrive at the email you used at checkout in the first week of January 2027.</p>
       <p>Questions? Email info@oldinkrecords.com.</p>
@@ -92,6 +130,7 @@
   </div>
 </footer>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e1ec19a78f3d4326ba168d7692701b38"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="/keepers-quiz.js?v=2" defer></script>
 <script src="/nav.js" defer></script>
 </body>
 </html>

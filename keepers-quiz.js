@@ -20,6 +20,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var answers = [], i = 0, last = null;
   var card = $("qcard"), res = $("result");
+  var BUYER = !!document.querySelector(".rnext"); // thank-you page: buyers get a next step, not a buy button
 
   function render() {
     $("qcount").textContent = "Question " + (i + 1) + " of " + Q.length;
@@ -77,7 +78,7 @@
     var email = (f.email.value || "").trim().toLowerCase();
     if (!EMAIL.test(email)) { msg.textContent = "That email address doesn\u2019t look right. Try again?"; return; }
     btn.disabled = true; btn.textContent = "Joining\u2026";
-    fetch(SHEET, { method: "POST", mode: "no-cors", body: new URLSearchParams({ token: TOKEN, email: email, source: "quiz-" + (res.getAttribute("data-style") || "x") }) })
+    fetch(SHEET, { method: "POST", mode: "no-cors", body: new URLSearchParams({ token: TOKEN, email: email, source: (BUYER ? "buyer-quiz-" : "quiz-") + (res.getAttribute("data-style") || "x") }) })
       .then(function () { f.hidden = true; msg.innerHTML = "<b>You\u2019re in.</b> Welcome to The Notebook."; })
       .catch(function () { btn.disabled = false; btn.textContent = "Join The Notebook"; msg.textContent = "Something went wrong. Please try again."; });
   });
