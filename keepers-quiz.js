@@ -2,13 +2,13 @@
 // Only the optional email signup at the end is sent, to Old Ink Records' own list (same as signup.js).
 (function () {
   var Q = [
-    ["After a great day, what do you want to do with it?", ["Write it down", "Tell someone, or record a voice note", "Look back through the photos", "Mark it on a calendar or tracker"]],
-    ["The notes app on your phone is mostly full of", ["Paragraphs and thoughts", "Voice memos and videos", "Screenshots and photos", "Lists"]],
+    ["After a great day, how do you want to remember it?", ["Write it down", "Tell someone, or record a voice note", "Take photos or review old ones", "Cross it off on a calendar or planner, or mark it in a tracker"]],
+    ["The notes app on your phone is mostly full of", ["Random thoughts and writings", "Voice memos and videos", "Screenshots and photos", "Lists, passwords, recipes and to-dos"]],
     ["You want to remember how to make a family recipe. You", ["Write out the steps", "Ask someone to walk you through it, or film them", "Picture how it looks at each stage", "Make a numbered checklist with amounts"]],
     ["In school, your notes looked like", ["Full sentences", "Not much. You remembered what you heard", "Arrows, doodles and color", "Outlines and bullet points"]],
     ["You\u2019re lost in a new city. You\u2019d rather have", ["Written directions", "Someone on the phone talking you through it", "A map", "A list of turns and distances"]],
-    ["After a hard week, what helps you make sense of it?", ["Writing it out", "Talking it through", "Making something, or looking at images", "Getting organized"]],
-    ["Everyone is safe. What do you grab from your home first?", ["Letters and journals", "Recordings and videos of the people you love", "Photos and art", "Important documents"]],
+    ["After a hard week, what helps you make sense of it?", ["Writing it out", "Talking it through", "Replaying alternate endings and scenarios in your head", "Cleaning up and getting organized"]],
+    ["In an emergency evacuation from your home, what do you grab first?", ["Letters and journals", "Recordings and videos of the people you love", "Photos and art", "Important documents"]],
     ["Which line sounds most like you?", ["\u201cLet me write that down.\u201d", "\u201cLet me tell you what happened.\u201d", "\u201cYou have to see this.\u201d", "\u201cLet me check the numbers.\u201d"]]
   ];
   var S = [
