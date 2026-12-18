@@ -103,9 +103,9 @@
     for (var y = 60; y < H; y += 54) { x.beginPath(); x.moveTo(0, y); x.lineTo(W, y); x.stroke(); }
     x.fillStyle = "#8a6a32"; x.font = "500 26px 'IBM Plex Mono', monospace";
     x.fillText("MY KEEPER\u2019S STYLE  \u00b7  " + last.date, 90, 140);
-    var lg = x.createLinearGradient(90, 190, 250, 350); lg.addColorStop(0, "#c9a96e"); lg.addColorStop(1, "#00875A");
-    x.fillStyle = lg; x.beginPath(); if (x.roundRect) x.roundRect(90, 190, 160, 160, 40); else x.rect(90, 190, 160, 160); x.fill();
-    x.fillStyle = "#fff"; x.font = "600 96px Cinzel, serif"; x.textAlign = "center"; x.fillText(st.l, 170, 305); x.textAlign = "left";
+    var COL = { A: ["#C9DDF0", "#3E6A96"], B: ["#F2C6BE", "#A84B3F"], C: ["#F5E3A6", "#8C6A12"], D: ["#C8E2C4", "#3F7A4A"] }[last.l];
+    x.fillStyle = COL[0]; x.beginPath(); if (x.roundRect) x.roundRect(90, 190, 160, 160, 40); else x.rect(90, 190, 160, 160); x.fill();
+    x.fillStyle = COL[1]; x.font = "600 96px Cinzel, serif"; x.textAlign = "center"; x.fillText(st.l, 170, 305); x.textAlign = "left";
     x.fillStyle = "#1d1913"; x.font = "600 64px Cinzel, serif"; x.fillText(st.name, 290, 270);
     x.fillStyle = "#5d5142"; x.font = "italic 36px Newsreader, Georgia, serif"; x.fillText(st.one, 292, 325);
     x.fillStyle = "#1d1913"; x.font = "38px Newsreader, Georgia, serif";
