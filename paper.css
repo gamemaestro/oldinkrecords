@@ -47,3 +47,13 @@ body.paper article.essay .lead::first-letter{float:left;font-family:var(--displa
 body.paper article.essay figure img{border-radius:2px;box-shadow:0 0 0 1px var(--hair)}
 body.paper .essay-cta{background:var(--card);border:1px solid var(--ink);border-radius:2px;box-shadow:6px 6px 0 var(--ink)}
 body.paper article.essay .essay-cta .eyebrow{border:0;padding:0;margin:0!important}
+
+/* About pages: the page header stays in the dark lamplit style */
+body.paper.dark-head .page-head{
+  --ground:#1a1a1a; --cream:#dbcdc2; --cream-dim:#a89f96; --gold:#c9a96e; --gold-soft:#d8bd8a;
+  --hair:rgba(201,169,110,.32);
+  color-scheme:dark;color:var(--cream);
+  background:radial-gradient(ellipse at 50% 0%,rgba(201,169,110,.12),transparent 65%),var(--ground);
+  border-bottom:1px solid var(--hair);
+}
+body.paper.dark-head .page-head a{color:var(--gold)}
