@@ -75,3 +75,9 @@ body:has(main.home) > footer{background:var(--ground)}
 @media (max-width:700px){.home-band .band-row{justify-content:center;text-align:center;padding-block:20px}.home-band form.signup.band-form{flex:1 1 100%;flex-wrap:wrap;justify-content:center}.home-band .band-form button{flex:1 1 100%}}
 main.home > section.home-band{padding:0}
 .home-band .band-copy strong{display:inline-block;margin-right:10px;padding:2px 10px;border:1px solid #14110c;border-radius:999px;font-size:12px;vertical-align:2px}
+/* Band: cream like Start Building, midnight button */
+.home-band{background:#f6f0e3}
+.home-band .band-form input[type=email]{background:#fffdf8;border-color:rgba(20,17,12,.28)}
+.home-band .band-form button{background:#0b1026;color:#f1e6cf}
+.home-band .band-form button:hover{background:#141b3d}
+.home-band .band-form button:focus-visible{outline:2px solid #0b1026;outline-offset:2px}
