@@ -1,15 +1,15 @@
 /* Paper: the reading rooms. Newsprint ground and black ink for every word, labels included.
    The navigation and footer never change: they keep the dark lamplit palette.
    Load after style.css and add class="paper" to <body>. */
-body.paper{
+body.paper,.scroll{
   --ground:#f5f0e6; --ground-2:#ede6d8; --warm:#e6dccb; --card:#fbf8f2;
   --cream:#141210; --cream-dim:#141210; --gold:#141210; --gold-soft:#3a352f;
   --hair:rgba(20,18,16,.22); --ink:#141210;
   color-scheme:light;
   background:var(--ground);color:var(--ink);
 }
-body.paper a{color:var(--ink);text-decoration:underline}
-body.paper a:hover{color:var(--gold-soft)}
+body.paper a,.scroll a{color:var(--ink);text-decoration:underline}
+body.paper a:hover,.scroll a:hover{color:var(--gold-soft)}
 
 /* Navigation and footer: always dark, exactly as on every other page */
 body.paper .bar,body.paper footer{
@@ -26,8 +26,8 @@ body.paper .bar nav a,body.paper footer nav a{color:var(--cream-dim)}
 body.paper .bar nav a:hover,body.paper footer nav a:hover,body.paper .dd-menu a:hover{color:var(--gold)}
 
 /* Buttons */
-body.paper main .btn{color:var(--ink);border-color:var(--ink);background:transparent;text-decoration:none}
-body.paper main .btn:hover{color:var(--ground);background:var(--ink);box-shadow:none}
+body.paper main .btn,.scroll .btn{color:var(--ink);border-color:var(--ink);background:transparent;text-decoration:none}
+body.paper main .btn:hover,.scroll .btn:hover{color:var(--ground);background:var(--ink);box-shadow:none}
 
 /* Page heads, cards and the shelf index */
 body.paper .page-head{background:var(--ground);border-bottom:1px solid var(--ink)}
@@ -47,3 +47,19 @@ body.paper article.essay .lead::first-letter{float:left;font-family:var(--displa
 body.paper article.essay figure img{border-radius:2px;box-shadow:0 0 0 1px var(--hair)}
 body.paper .essay-cta{background:var(--card);border:1px solid var(--ink);border-radius:2px;box-shadow:6px 6px 0 var(--ink)}
 body.paper article.essay .essay-cta .eyebrow{border:0;padding:0;margin:0!important}
+
+
+/* About pages: the dark lamplit room, with the words on one long light scroll */
+.scroll{position:relative;max-width:860px;margin:44px auto 96px;border-radius:4px;
+  background:linear-gradient(180deg,rgba(120,96,60,.10),transparent 60px,transparent calc(100% - 60px),rgba(120,96,60,.10)),var(--ground);
+  box-shadow:0 0 0 1px rgba(201,169,110,.35),0 30px 80px rgba(0,0,0,.55)}
+.scroll::before,.scroll::after{content:"";position:absolute;left:-14px;right:-14px;height:16px;border-radius:8px;
+  background:linear-gradient(180deg,#d8bd8a,#8a6a2e 55%,#4a3818);box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.scroll::before{top:-8px}
+.scroll::after{bottom:-8px}
+.scroll > section{padding-block:56px;background:transparent;border:0}
+.scroll > section + section{border-top:1px solid var(--hair)}
+.scroll > section.alt{background:var(--ground-2)}
+.scroll .eyebrow,.scroll .kind,.scroll .tenets .n{color:var(--ink)}
+.scroll .wrap{padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}
+@media (max-width:900px){.scroll{margin:36px 14px 72px}.scroll::before,.scroll::after{left:-8px;right:-8px}}
