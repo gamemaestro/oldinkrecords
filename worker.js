@@ -121,6 +121,7 @@ const KIT = {
   page: "https://oldinkrecords.com/keepers-thank-you-7f3a",
   kit: "https://oldinkrecords.com/kit/keepers-kit-2027-8f2c.pdf",
   journal: "https://oldinkrecords.com/kit/keepers-journal-season-one-8f2c.pdf",
+  guide: "https://oldinkrecords.com/kit/gathering-guide-7c4b.pdf",
 };
 
 async function stripeWebhook(request, env, ctx) {
@@ -194,11 +195,12 @@ Thank you for keeping your record with us. Your Keeper's Kit is ready.
 
 The Keeper's Kit 2027 (workbook): ${KIT.kit}
 The Keeper's Journal, Season One: ${KIT.journal}
+The Gathering Guide: ${KIT.guide}
 
-Both files, plus your quiz results if you took the quiz, are also here:
+All three files, plus your quiz results if you took the quiz, are also here:
 ${KIT.page}
 
-Save both files to your device so they're yours for good. They're printable and fillable.
+Save all three files to your device so they're yours for good. They're printable and fillable.
 
 Your Last Year in Review and Life Review arrive by email the first week of January.
 
@@ -215,8 +217,8 @@ function kitEmailHtml(name) {
 <h1 style="font-size:28px;font-weight:normal;margin:0 0 18px">Your Keeper's Kit is here</h1>
 <p style="font-size:17px;line-height:1.6">${hi}</p>
 <p style="font-size:17px;line-height:1.6">Thank you for keeping your record with us. Your kit is ready to download.</p>
-<p>${btn(KIT.kit, "Download the Keeper's Kit 2027")}<br>${btn(KIT.journal, "Download the Keeper's Journal")}</p>
-<p style="font-size:16px;line-height:1.6">Both files, plus your quiz results if you took the quiz, also live on <a href="${KIT.page}" style="color:#8a6a32">your download page</a>. Save both to your device so they're yours for good. They're printable and fillable.</p>
+<p>${btn(KIT.kit, "Download the Keeper's Kit 2027")}<br>${btn(KIT.journal, "Download the Keeper's Journal")}<br>${btn(KIT.guide, "Download the Gathering Guide")}</p>
+<p style="font-size:16px;line-height:1.6">All three files, plus your quiz results if you took the quiz, also live on <a href="${KIT.page}" style="color:#8a6a32">your download page</a>. Save them to your device so they're yours for good. They're printable and fillable.</p>
 <p style="font-size:16px;line-height:1.6">Your Last Year in Review and Life Review arrive by email the first week of January.</p>
 <p style="font-size:16px;line-height:1.6;margin-top:28px">Old Ink Records<br><a href="https://oldinkrecords.com" style="color:#8a6a32">oldinkrecords.com</a></p>
 </div></body></html>`;
