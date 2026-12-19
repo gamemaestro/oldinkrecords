@@ -40,7 +40,23 @@
 .home-kk .home-notebook .buy{justify-content:center}
 .home-kk .home-notebook .k,.home-kk .home-notebook h2{text-align:center;margin-left:auto;margin-right:auto}
 .home-kk .home-notebook p{text-align:center}
-@media (max-width:520px){@media (max-width:900px){
+@media (max-width:900px){
   .home-kk .home-notebook{display:flex;flex-direction:column;background:linear-gradient(90deg,transparent 0 10px,rgba(160,60,50,.35) 10px 12px,transparent 12px),repeating-linear-gradient(180deg,#fdfbf6 0 39px,rgba(120,96,60,.22) 39px 40px);background-color:#fdfbf6}
   .home-kk .home-notebook .nb-blueprint{order:2}
 }
+
+/* Dec 19 (b): black page with the scroll-twinkling starfield behind the closing sections */
+body:has(main.home){background:#000}
+canvas.starfield{position:fixed;inset:0;z-index:0;pointer-events:none}
+main.home{position:relative;z-index:1}
+body:has(main.home) > header.bar,body:has(main.home) > footer{position:relative;z-index:2}
+main.home > section.alt,main.home > section:not([class]){background:transparent;border-color:rgba(201,169,110,.16)}
+main.home > section.hero{background:linear-gradient(180deg,#000 0,rgba(0,0,0,.45) 22%,rgba(0,0,0,.6) 70%,#000 100%),url("/hero.jpg") center/cover no-repeat,#000}
+
+/* Bridge: the night sky of the podcast hero opens into dawn over the Kit window */
+.home-kk .home-hero.vista-wrap{background:linear-gradient(180deg,#eef6f2,#faf7f1 70%)}
+.home-kk .home-hero .vista::before{content:"";position:absolute;inset:0 0 auto;height:min(46%,260px);z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,#000 0,rgba(0,0,0,.72) 22%,rgba(14,18,32,.38) 55%,rgba(40,52,70,0) 100%)}
+main.home .feature-cover.emblem img{filter:contrast(1.5) brightness(1.04)}
+main.home > section.home-show{border-bottom:0}
+body:has(main.home) > footer{background:var(--ground)}
