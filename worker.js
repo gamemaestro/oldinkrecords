@@ -3,12 +3,14 @@
 // Secrets (Cloudflare dashboard, type Secret): SHEET_URL, SHEET_TOKEN.
 // Keeper's Kit delivery (Dec 17, 2026): POST /stripe/webhook emails each buyer their download links via Resend.
 // Secrets: STRIPE_WEBHOOK_SECRET (whsec_...), RESEND_API_KEY (re_...). Optional: KIT_PAYMENT_LINK (plink_...).
+// Free Journal pages (Dec 19, 2026): POST /welcome-sample emails the Part One sample to a new homepage signup (once per address per day).
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,253}\.[^\s@]{2,}$/;
 
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/stripe/webhook") return stripeWebhook(request, env, ctx);
+    if (url.pathname === "/welcome-sample") return welcomeSample(request, env);
     // artofrecordkeeping.com: the show's own landing page; every other path is served from the site.
     // Show domains (Dec 14, 2026): every path 301s to the show on oldinkrecords.com.
     // /prologue and /ep-N go to that episode; /keepers goes to the kit; anything else to the show page.
@@ -221,5 +223,84 @@ function kitEmailHtml(name) {
 <p style="font-size:16px;line-height:1.6">All three files, plus your quiz results if you took the quiz, also live on <a href="${KIT.page}" style="color:#8a6a32">your download page</a>. Save them to your device so they're yours for good. They're printable and fillable.</p>
 <p style="font-size:16px;line-height:1.6">Your Last Year in Review and Life Review arrive by email the first week of January.</p>
 <p style="font-size:16px;line-height:1.6;margin-top:28px">Old Ink Records<br><a href="https://oldinkrecords.com" style="color:#8a6a32">oldinkrecords.com</a></p>
+</div></body></html>`;
+}
+
+// ---------- Free Journal pages: welcome email (Dec 19, 2026) ----------
+const SAMPLE = {
+  pdf: "https://oldinkrecords.com/kit/keepers-journal-part-one-sample-3e7d.pdf",
+  part: "https://oldinkrecords.com/shows/art-of-record-keeping/ep-1",
+  kit: "https://oldinkrecords.com/keepers",
+};
+
+async function welcomeSample(request, env) {
+  if (request.method !== "POST") return new Response("Method not allowed", { status: 405 });
+  const origin = request.headers.get("origin") || "";
+  if (!/^https:\/\/(www\.)?oldinkrecords\.com$/.test(origin)) return new Response("Forbidden", { status: 403 });
+  if (!env.RESEND_API_KEY) return new Response("Not configured", { status: 503 });
+  let form;
+  try { form = await request.formData(); } catch { return new Response("Bad request", { status: 400 }); }
+  if (String(form.get("website") || "").trim() !== "") return new Response(null, { status: 204 }); // honeypot
+  const email = String(form.get("email") || "").trim().toLowerCase();
+  if (!EMAIL.test(email)) return new Response("Bad email", { status: 400 });
+  // One welcome email per address per day.
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(email));
+  const hash = [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
+  const day = new Date().toISOString().slice(0, 10);
+  const cache = caches.default;
+  const key = new Request("https://oldinkrecords.com/__welcome-sample/" + hash + "/" + day);
+  if (await cache.match(key)) return new Response(null, { status: 204 });
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      "authorization": "Bearer " + env.RESEND_API_KEY.trim(),
+      "content-type": "application/json",
+      "idempotency-key": "sample-" + hash + "-" + day,
+    },
+    body: JSON.stringify({
+      from: (env.MAIL_FROM || "Old Ink Records <keepers@oldinkrecords.com>").trim(),
+      to: [email],
+      reply_to: (env.MAIL_REPLY_TO || "info@oldinkrecords.com").trim(),
+      subject: "Your free Keeper's Journal pages",
+      html: sampleEmailHtml(),
+      text: sampleEmailText(),
+    }),
+  });
+  if (!res.ok) return new Response("Email failed: " + res.status, { status: 502 });
+  await cache.put(key, new Response("1", { headers: { "cache-control": "max-age=86400" } }));
+  return new Response(null, { status: 204 });
+}
+
+function sampleEmailText() {
+  return `Hello,
+
+Thank you for joining Old Ink Records. Here are your free Part One pages from the Keeper's Journal:
+${SAMPLE.pdf}
+
+Print them or fill them in on screen while you listen to Part One of The Art of Record Keeping:
+${SAMPLE.part}
+
+The Keeper's Kit has Journal pages for every Part, plus the Personal Log, Regular Pattern Reviews, life admin pages and more:
+${SAMPLE.kit}
+
+Our letters come from info@oldinkrecords.com. Add that address to your contacts so they don't land in spam.
+
+Old Ink Records
+oldinkrecords.com`;
+}
+
+function sampleEmailHtml() {
+  const btn = (href, label) => `<a href="${href}" style="display:inline-block;background:#1d1913;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:999px;margin:6px 0">${label}</a>`;
+  return `<!doctype html><html><body style="margin:0;background:#f6f3ec;font-family:Georgia,'Times New Roman',serif;color:#1d1913">
+<div style="max-width:560px;margin:0 auto;padding:32px 22px">
+<p style="font-family:Arial,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#1d1913;margin:0 0 18px">Old Ink Records</p>
+<h1 style="font-size:28px;font-weight:normal;margin:0 0 18px">Your free Journal pages</h1>
+<p style="font-size:17px;line-height:1.6">Hello,</p>
+<p style="font-size:17px;line-height:1.6">Thank you for joining Old Ink Records. Here are your free Part One pages from the Keeper's Journal.</p>
+<p>${btn(SAMPLE.pdf, "Download Your Pages (PDF)")}</p>
+<p style="font-size:16px;line-height:1.6">Print them or fill them in on screen while you <a href="${SAMPLE.part}" style="color:#1d1913">listen to Part One of The Art of Record Keeping</a>.</p>
+<p style="font-size:16px;line-height:1.6">The <a href="${SAMPLE.kit}" style="color:#1d1913">Keeper's Kit</a> has Journal pages for every Part, plus the Personal Log, Regular Pattern Reviews, life admin pages and more.</p>
+<p style="font-size:15px;line-height:1.6;color:#5d5142">Our letters come from info@oldinkrecords.com. Add that address to your contacts so they don't land in spam.</p>
+<p style="font-size:16px;line-height:1.6;margin-top:28px">Old Ink Records<br><a href="https://oldinkrecords.com" style="color:#1d1913">oldinkrecords.com</a></p>
 </div></body></html>`;
 }
