@@ -69,7 +69,7 @@
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/style.css?v=10">
 <link rel="stylesheet" href="/keepers.css?v=7">
-<link rel="stylesheet" href="/home.css?v=7">
+<link rel="stylesheet" href="/home.css?v=9">
 </head>
 <body>
 <header class="bar">
@@ -111,6 +111,18 @@
     </div>
   </section>
 
+  <section class="home-band" aria-label="Free journal pages">
+    <div class="wrap band-row">
+      <p class="band-copy"><strong>Free</strong> The Part One pages from the Keeper&rsquo;s Journal, sent to your inbox.</p>
+      <form class="signup band-form" action="/subscribe" method="post" data-next="/free-sample-3e7d" data-welcome="sample">
+        <label for="band-email" class="sr-only">Email address</label>
+        <input id="band-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+        <input type="hidden" name="source" value="home-band">
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button type="submit">Send My Pages</button>
+      </form>
+    </div>
+  </section>
   <div class="kk home-kk">
   <section class="home-hero vista-wrap">
     <figure class="vista" aria-hidden="true"><img src="/img/keepers/solarpunk-scribe-desk.webp" alt="" width="1024" height="1024" loading="lazy" decoding="async"></figure>
