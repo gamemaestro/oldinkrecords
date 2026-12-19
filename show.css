@@ -58,3 +58,25 @@
   .ep-nav{grid-template-columns:1fr}
   .ep-nav .ep-next{grid-column:auto;text-align:left}
 }
+/* Dec 19: show page under the stars */
+body:has(main.show-home){background:#000}
+canvas.starfield{position:fixed;inset:0;z-index:0;pointer-events:none}
+main.show-home{position:relative;z-index:1;background:transparent}
+main.show-home section,main.show-home section.alt{background:transparent}
+main.show-home section.alt{border-block:1px solid rgba(201,169,110,.14)}
+main.show-home .show-hero.starry{position:relative;background:url(/img/home/stars.webp) top center/min(100%,1920px) auto no-repeat;border-bottom:0}
+main.show-home .show-hero.starry::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,.15) 140px,rgba(0,0,0,.75) calc(min(23.4vw,450px) - 90px),#000 calc(min(23.4vw,450px) - 10px));pointer-events:none}
+main.show-home .show-hero.starry > .wrap{position:relative}
+body:has(main.show-home) > header.bar,body:has(main.show-home) > footer{position:relative;z-index:2}
+/* full-bleed trailer */
+.trailer-bleed{position:relative;overflow:hidden;min-height:clamp(380px,56vw,640px);display:flex;align-items:center;justify-content:center;text-align:center;padding:0;border-block:1px solid var(--hair)}
+.trailer-bleed video.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.trailer-bleed::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(0,0,0,.25),rgba(0,0,0,.7)),linear-gradient(180deg,#000 0,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 82%,#000 100%)}
+.trailer-bleed .wrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:18px;padding-block:48px}
+.trailer-bleed .eyebrow{margin:0;font-size:13px;color:var(--gold-soft)}
+.trailer-bleed .btn{background:rgba(0,0,0,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);min-height:52px;padding-inline:28px}
+dialog.trailer-modal{width:min(1100px,94vw);padding:0;border:1px solid var(--hair);border-radius:10px;background:#000;color:var(--cream)}
+dialog.trailer-modal::backdrop{background:rgba(0,0,0,.85)}
+dialog.trailer-modal .frame{aspect-ratio:16/9}
+dialog.trailer-modal iframe{display:block;width:100%;height:100%;border:0}
+dialog.trailer-modal .close{position:absolute;top:6px;right:6px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:28px;line-height:1;cursor:pointer}

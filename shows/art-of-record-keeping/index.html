@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="/style.css?v=10">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "PodcastSeries", "@id": "https://oldinkrecords.com/shows/art-of-record-keeping/#show", "name": "The Art of Record Keeping", "alternateName": "The Art of Record Keeping: A History of the Scribes, Coders, and Keepers of Records Through Time", "url": "https://oldinkrecords.com/shows/art-of-record-keeping/", "description": "A narrative history podcast about the scribes, coders, and keepers of records through time, from the first author known by name to the machines that write today. An Old Ink Records Production.", "image": "https://oldinkrecords.com/shows/art-of-record-keeping/cover.jpg", "inLanguage": "en", "startDate": "2026-12-18", "author": {"@id": "https://jordenlacyjackson.com/#person"}, "publisher": {"@id": "https://oldinkrecords.com/#organization"}, "sameAs": ["https://artofrecordkeeping.com/"]}, {"@type": "Organization", "@id": "https://oldinkrecords.com/#organization", "name": "Old Ink Records", "url": "https://oldinkrecords.com/"}]}</script>
-<link rel="stylesheet" href="/show.css?v=2">
+<link rel="stylesheet" href="/show.css?v=3">
 </head>
 <body>
 <header class="bar">
@@ -51,8 +51,9 @@
     </nav>
   </div>
 </header>
-<main class="show">
-  <section class="show-hero"><div class="wrap show-grid">
+<canvas class="starfield" aria-hidden="true"></canvas>
+<main class="show show-home">
+  <section class="show-hero starry"><div class="wrap show-grid">
     <img class="cover" src="/shows/art-of-record-keeping/cover.jpg" width="1200" height="1200" alt="The Art of Record Keeping artwork: a golden record drifting through a field of stars">
     <div class="show-copy">
       <span class="eyebrow">A podcast &middot; An Old Ink Records Production</span>
@@ -62,12 +63,17 @@
     </div>
   </div></section>
 
-  <section id="trailer"><div class="wrap narrow">
-    <h2>Watch the trailer</h2>
-    <div class="embed embed-video">
-      <iframe src="https://www.youtube-nocookie.com/embed/kwSikBZRNU8" title="The Art of Record Keeping: Official Trailer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <section class="trailer-bleed" id="trailer" aria-labelledby="trailer-h">
+    <video class="bg" autoplay muted loop playsinline preload="metadata" poster="/shows/art-of-record-keeping/trailer-poster.jpg" aria-hidden="true" tabindex="-1"><source src="/shows/art-of-record-keeping/trailer-loop.mp4" type="video/mp4"></video>
+    <div class="wrap">
+      <h2 class="eyebrow" id="trailer-h">The Official Trailer</h2>
+      <a class="btn" href="https://www.youtube.com/watch?v=kwSikBZRNU8" rel="noopener" data-trailer="kwSikBZRNU8">Watch the Full Trailer</a>
     </div>
-  </div></section>
+  </section>
+  <dialog class="trailer-modal" aria-label="The Art of Record Keeping: Official Trailer">
+    <button class="close" type="button" aria-label="Close the trailer">&times;</button>
+    <div class="frame"></div>
+  </dialog>
 
   <section id="listen"><div class="wrap narrow">
     <h2>Listen to the full show</h2>
@@ -124,6 +130,7 @@
 </footer>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e1ec19a78f3d4326ba168d7692701b38"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/nav.js" defer></script>
+<script src="/show-stars.js" defer></script>
 <script src="/signup.js" defer></script>
 </body>
 </html>
