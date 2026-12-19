@@ -15,6 +15,10 @@
       var src = form.querySelector('[name="source"]');
       var btn = form.querySelector("button");
       if (btn) { btn.disabled = true; btn.textContent = "Joining…"; }
+      // Free Journal pages: ask our Worker to email the PDF too (best effort; the next page also has the download).
+      if (form.getAttribute("data-welcome") === "sample") {
+        try { fetch("/welcome-sample", { method: "POST", keepalive: true, body: new URLSearchParams({ email: email, website: trap ? trap.value : "" }) }).catch(function () {}); } catch (err) {}
+      }
       fetch(URL, {
         method: "POST",
         mode: "no-cors",

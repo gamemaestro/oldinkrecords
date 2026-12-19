@@ -68,6 +68,8 @@
 </script>
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/style.css?v=10">
+<link rel="stylesheet" href="/keepers.css?v=7">
+<link rel="stylesheet" href="/home.css?v=4">
 </head>
 <body>
 <header class="bar">
@@ -96,22 +98,65 @@
   </div>
 </header>
 <main>
-  <section class="hero">
-    <div class="wrap">
-      <img class="mark" src="/old-ink-mark.png" width="320" height="320" alt="Old Ink Records winged Phi mark">
-      <div class="eyebrow">Solarpunk Library and Scriptorium</div>
-      <h1>Old Ink Records</h1>
-      <div class="rule" aria-hidden="true"></div>
-      <div class="btns">
-        <a class="btn" href="/publications">Enter the Scriptorium</a>
-        <a class="btn btn-quiet" href="/notebook">Read the Notebook</a>
-        <a class="btn btn-quiet" href="https://www.youtube.com/@oldinkrecords" rel="noopener" hidden>Watch on YouTube</a>
+  <section class="home-show" aria-labelledby="show-h">
+    <div class="wrap show-grid">
+      <a class="show-cover" href="/shows/art-of-record-keeping/" tabindex="-1" aria-hidden="true"><img src="/shows/art-of-record-keeping/cover.jpg" width="1200" height="1200" alt="" fetchpriority="high"></a>
+      <div class="show-copy">
+        <div class="eyebrow">New Podcast</div>
+        <h1 id="show-h">The Art of Record Keeping</h1>
+        <p>A narrative history of the scribes, coders, and keepers of records through time, from the first light of the universe to the machines that think, write, and record today.</p>
+        <div class="btns"><a class="btn" href="/shows/art-of-record-keeping/">Listen Now</a></div>
+      </div>
+    </div>
+    <div class="wrap trailer">
+      <div class="embed embed-video">
+        <iframe src="https://www.youtube-nocookie.com/embed/kwSikBZRNU8" title="The Art of Record Keeping: Official Trailer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
     </div>
   </section>
-  <section>
-    <div class="wrap"><p class="thesis">We’re at a threshold, living between worlds. We can feel it, taste it, and catch glimpses of it, but we can’t fully grasp it yet. It’s up to us to <span>build the bridge between the old world and the new</span>, and that will take big dreams, bold vision, and brave moves.</p></div>
+
+  <div class="kk home-kk">
+  <section class="home-hero vista-wrap">
+    <figure class="vista" aria-hidden="true"><img src="/img/keepers/solarpunk-scribe-desk.webp" alt="" width="1024" height="1024" loading="lazy" decoding="async"></figure>
+    <div class="wrap">
+      <div class="k">The Keeper&rsquo;s Kit</div>
+      <h2 class="kit-h">Everything You Need to Document Your World in 2027</h2>
+      <p class="lede">The Art of Record Keeping gave you the history. The kit gives you the practice: a low-stress system to keep and a way to review what was true.</p>
+      <div class="buy"><a class="btn-k" href="/keepers">Get the Keeper&rsquo;s Kit</a><a class="btn-k ghost" href="/keepers-quiz">Take the Free Quiz</a></div>
+    </div>
   </section>
+  </div>
+
+
+  <div class="kk home-kk">
+  <section class="mission mission-2">
+    <div class="wrap">
+      <div class="k">What we believe</div>
+      <p>We believe every person has a story worth telling, a life worth documenting, a world worth building, and that this work directly contributes to the greater good. We reject the idea that art and creativity are the province of celebrities and credentialed professionals. <b>They are the birthright of every human being.</b></p>
+      <div class="sig">Old Ink Records</div>
+    </div>
+  </section>
+
+  <section class="home-notebook" aria-labelledby="nb-h">
+    <img class="nb-blueprint" src="/img/home/blueprint.svg" width="520" height="380" alt="" aria-hidden="true" loading="lazy">
+    <div class="wrap">
+      <div class="k">The Notebook</div>
+      <h2 id="nb-h">Notes From the Scriptorium</h2>
+      <p>Reflections, field notes and works in progress from every Old Ink Records project, including the Keeper&rsquo;s Notes that go deeper into each Part of The Art of Record Keeping.</p>
+      <div class="buy"><a class="btn-k ghost" href="/notebook">Read the Notebook</a></div>
+    </div>
+  </section>
+
+  <section class="buy-band" id="get">
+    <div class="wrap"><div class="band-panel">
+      <div class="k">The Keeper&rsquo;s Kit</div>
+      <h2>Start Building Your Library</h2>
+      <p>Document your world in 2027 and see how quickly you grow in a year. The Keeper&rsquo;s Kit gives you low-stress ways to stay on track.</p>
+      <div class="buy"><a class="btn-k" href="/keepers">Get the Kit</a></div>
+    </div></div>
+  </section>
+  </div>
+
   <section class="alt beliefs-sec" aria-labelledby="manifesto-h">
     <div class="wrap feature-grid">
       <a href="/manifesto" class="feature-cover emblem" tabindex="-1" aria-hidden="true"><img src="/manifesto-art.webp?v=3" width="896" height="1120" alt="" loading="lazy"></a>
@@ -123,29 +168,35 @@
       </div>
     </div>
   </section>
-  <section class="alt">
-    <div class="wrap">
-      <div class="head"><h2>Three Shelves, One Library</h2></div>
-      <div class="rooms">
-        <div class="room"><span class="verb">Look back</span><h3>Histories</h3><p>Where our words, tools and records came from, and who decided what was kept.</p></div>
-        <div class="room"><span class="verb">Investigate</span><h3>Mysteries</h3><p>The open questions in the record. What we know, we say we know.</p></div>
-        <div class="room"><span class="verb">Keep the record</span><h3>Comedies</h3><p>Our own lives, written down with humor and care, so the story outlasts us.</p></div>
-      </div>
-    </div>
-  </section>
   <section class="alt" id="letters">
     <div class="wrap narrow" style="text-align:center">
       <div class="eyebrow" style="margin-bottom:10px">Letters from the Scriptorium</div>
-      <h2 style="margin-bottom:14px">Keep the Record With Us</h2>
-      <p style="margin:0 0 22px;color:var(--cream-dim)">New publications, series drops, and the occasional found record, sent by Old Ink Records. Unsubscribe anytime.</p>
-      <form class="signup" action="/subscribe" method="post">
+      <h2 style="margin-bottom:14px">Get Free Journal Pages</h2>
+      <p style="margin:0 0 22px;color:var(--cream-dim)">Download the Part One pages from the Keeper&rsquo;s Journal free, and get new episodes, notes and kits from Old Ink Records. Unsubscribe anytime.</p>
+      <form class="signup" action="/subscribe" method="post" data-next="/free-sample-3e7d" data-welcome="sample">
         <label for="signup-email-home" class="sr-only">Email address</label>
         <input id="signup-email-home" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
-        <input type="hidden" name="source" value="home">
+        <input type="hidden" name="source" value="home-sample">
         <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-        <button class="btn" type="submit">Join</button>
+        <button class="btn" type="submit">Send My Pages</button>
       </form>
       <p style="margin:14px 0 0;font-size:14px;color:var(--cream-dim)">We keep your email in our own records and never share it. <a href="/privacy">Privacy</a></p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap"><p class="thesis">We’re at a threshold, living between worlds. We can feel it, taste it, and catch glimpses of it, but we can’t fully grasp it yet. It’s up to us to <span>build the bridge between the old world and the new</span>, and that will take big dreams, bold vision, and brave moves.</p></div>
+  </section>
+  <section class="hero">
+    <div class="wrap">
+      <img class="mark" src="/old-ink-mark.png" width="320" height="320" alt="Old Ink Records winged Phi mark">
+      <div class="eyebrow">Solarpunk Library and Scriptorium</div>
+      <h1>Old Ink Records</h1>
+      <div class="rule" aria-hidden="true"></div>
+      <div class="btns">
+        <a class="btn" href="/shows/art-of-record-keeping/">Listen to the Podcast</a>
+        <a class="btn btn-quiet" href="/notebook">Read the Notebook</a>
+        <a class="btn btn-quiet" href="https://www.youtube.com/@oldinkrecords" rel="noopener" hidden>Watch on YouTube</a>
+      </div>
     </div>
   </section>
   <!-- FROM THE LIBRARY section removed Nov 10, 2026. Add back once the PDFs are final. -->
@@ -202,7 +253,7 @@
   </div>
 </footer>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e1ec19a78f3d4326ba168d7692701b38"}'></script><!-- End Cloudflare Web Analytics -->
-<script src="/signup.js" defer></script>
+<script src="/signup.js?v=2" defer></script>
 <script src="/nav.js" defer></script>
 </body>
 </html>
