@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 380" fill="none" stroke="#1d1913" stroke-linecap="round" stroke-linejoin="round">
+  <!-- construction lines -->
+  <g stroke-width=".6" opacity=".35" stroke-dasharray="4 6">
+    <path d="M20 330H500"/><path d="M260 30V350"/><path d="M90 120H430"/>
+  </g>
+  <!-- ground -->
+  <path d="M30 320H490" stroke-width="1.6"/>
+  <path d="M40 326l8 -6M64 326l8 -6M88 326l8 -6M112 326l8 -6M136 326l8 -6M160 326l8 -6M184 326l8 -6M208 326l8 -6M232 326l8 -6M256 326l8 -6M280 326l8 -6M304 326l8 -6M328 326l8 -6M352 326l8 -6M376 326l8 -6M400 326l8 -6M424 326l8 -6M448 326l8 -6M472 326l8 -6" stroke-width=".7" opacity=".6"/>
+  <!-- main hall -->
+  <path d="M110 320V170H410V320" stroke-width="1.6"/>
+  <path d="M100 170H420" stroke-width="1.6"/>
+  <path d="M104 162H416" stroke-width=".9"/>
+  <!-- dome -->
+  <path d="M190 162C190 96 330 96 330 162" stroke-width="1.6"/>
+  <path d="M215 162C215 112 305 112 305 162M240 162C240 118 280 118 280 162M260 104V162" stroke-width=".8" opacity=".75"/>
+  <path d="M204 132C240 124 280 124 316 132" stroke-width=".8" opacity=".75"/>
+  <path d="M260 104V86M254 86H266" stroke-width="1.1"/>
+  <!-- arched windows -->
+  <g stroke-width="1.2">
+    <path d="M140 300V230C140 212 168 212 168 230V300"/>
+    <path d="M190 300V230C190 212 218 212 218 230V300"/>
+    <path d="M302 300V230C302 212 330 212 330 230V300"/>
+    <path d="M352 300V230C352 212 380 212 380 230V300"/>
+  </g>
+  <g stroke-width=".7" opacity=".6"><path d="M154 216V300M204 216V300M316 216V300M366 216V300M140 258H168M190 258H218M302 258H330M352 258H380"/></g>
+  <!-- door -->
+  <path d="M240 320V250C240 228 280 228 280 250V320" stroke-width="1.4"/>
+  <path d="M260 236V320" stroke-width=".7" opacity=".6"/>
+  <!-- solar panel on the roof -->
+  <path d="M350 162L366 134H414L398 162Z" stroke-width="1.2"/>
+  <path d="M358 148H406M374 134L366 162M390 134L382 162" stroke-width=".7" opacity=".7"/>
+  <path d="M378 162V170M402 162V170" stroke-width=".9"/>
+  <!-- vines -->
+  <path d="M112 320C106 290 118 270 110 244C104 226 114 210 110 190" stroke-width=".9" opacity=".7"/>
+  <path d="M110 300c-8 -2 -10 -8 -6 -12M112 268c8 0 12 -6 8 -10M108 236c-8 -2 -9 -9 -4 -12M111 206c7 -1 10 -7 6 -11" stroke-width=".8" opacity=".7"/>
+  <!-- dimension lines -->
+  <g stroke-width=".7" opacity=".55">
+    <path d="M110 346H410M110 340V352M410 340V352"/>
+    <path d="M450 320V86M444 320H456M444 86H456"/>
+  </g>
+</svg>
