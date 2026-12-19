@@ -1,0 +1,35 @@
+/* Homepage (Dec 19): Kit hero, podcast theater, What We Believe, Notebook, buy band, then the manifesto, letters, threshold and the original hero. */
+
+/* Announcement bar above the navigation */
+.announce{background:#c9a96e;text-align:center}
+.announce a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:6px max(16px,env(safe-area-inset-left,0px));color:#141210;text-decoration:none;font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;font-size:13px;letter-spacing:.06em}
+.announce a b{font-weight:500}
+.announce a:hover{text-decoration:underline}
+
+/* Kit hero (light reading room) */
+.home-kk .home-hero{padding-bottom:clamp(56px,8vw,96px)}
+.home-kk .home-hero .vista{height:clamp(300px,40vw,540px)}
+.home-kk .home-hero > .wrap{text-align:center;margin-top:clamp(-150px,-11vw,-80px)}
+.home-kk .home-hero h1{font-size:clamp(32px,4.6vw,56px);line-height:1.1;margin:12px auto 18px;max-width:22ch}
+.home-kk .home-hero .lede{margin:0 auto;max-width:46ch;font-size:clamp(18px,1.9vw,21px)}
+.home-kk .home-hero .buy{justify-content:center}
+.home-kk .k{color:var(--ink)}
+
+/* Podcast (theater, dark) */
+.home-show{background:#121110;border-block:1px solid var(--hair)}
+.home-show .show-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,4vw,56px);align-items:center}
+.home-show h2{margin:8px 0 14px}
+.home-show p{color:var(--cream-dim);max-width:46ch}
+.home-show .btns{justify-content:flex-start;margin-top:18px}
+.home-show .embed{margin-top:0;border:1px solid var(--hair);border-radius:10px;background:#000;overflow:hidden;aspect-ratio:16/9}
+.home-show .embed iframe{display:block;width:100%;height:100%;border:0}
+@media (max-width:900px){.home-show .show-grid{grid-template-columns:1fr}}
+
+/* Notebook (light) */
+.home-kk .home-notebook{background:#fff;text-align:center}
+.home-kk .home-notebook p{margin-inline:auto}
+.home-kk .home-notebook .buy{justify-content:center}
+.home-kk .home-notebook .k,.home-kk .home-notebook h2{text-align:center;margin-left:auto;margin-right:auto}
+.announce a{display:block;line-height:1.5;padding-block:9px}
+.home-kk .home-notebook p{text-align:center}
+@media (max-width:520px){.announce a{font-size:12px;letter-spacing:.03em}}
