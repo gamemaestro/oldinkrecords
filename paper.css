@@ -1,0 +1,51 @@
+/* Paper: the light reading room. Newsprint ground, ink text, the same gold darkened for contrast.
+   Load after style.css and add class="paper" to <body>. */
+body.paper{
+  --ground:#f5f0e6; --ground-2:#ede6d8; --warm:#e6dccb; --card:#fbf8f2;
+  --cream:#1b1916; --cream-dim:#57504a; --gold:#8a6420; --gold-soft:#6f4f15;
+  --hair:rgba(27,25,22,.18); --ink:#1b1916;
+  color-scheme:light;
+  background:var(--ground);color:var(--cream);
+}
+body.paper a{color:var(--gold)}
+body.paper a:hover{color:var(--gold-soft)}
+
+/* Masthead */
+body.paper .bar{background:var(--ground);border-bottom:3px double var(--ink)}
+body.paper .brand{color:var(--ink)}
+body.paper .brand img{filter:invert(1) brightness(.12)}
+body.paper .bar nav a,body.paper .dd-btn{color:var(--cream-dim)}
+body.paper .bar nav a:hover,body.paper .dd-btn:hover,body.paper .dd-btn[aria-expanded="true"]{color:var(--ink)}
+body.paper .dd-menu{background:var(--card);box-shadow:0 18px 40px rgba(27,25,22,.14)}
+body.paper .dd-menu a:hover{background:rgba(138,100,32,.08)}
+body.paper .menu-btn{color:var(--ink)}
+
+/* Buttons */
+body.paper .btn{color:var(--ink);border-color:var(--ink);background:transparent}
+body.paper .btn:hover{color:var(--ground);background:var(--ink);box-shadow:none}
+
+/* Page heads and cards */
+body.paper .page-head{background:var(--ground);border-bottom:1px solid var(--ink)}
+body.paper .item{background:var(--card);border-color:var(--hair);border-radius:4px}
+body.paper .item .art{background:var(--warm)}
+body.paper .item h3 a{color:var(--ink)!important}
+body.paper .shelf-index button[aria-pressed="true"]{color:var(--ink)}
+
+/* Articles: the newspaper */
+body.paper article.essay .back{color:var(--cream-dim)}
+body.paper article.essay .eyebrow{color:var(--ink);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:8px 0;margin-top:16px!important;letter-spacing:.26em;font-size:12px}
+body.paper article.essay h1{font-family:var(--body);font-weight:700;text-transform:none;letter-spacing:-.01em;line-height:1.08;font-size:clamp(34px,5.6vw,56px);margin:22px 0 16px;color:var(--ink)}
+body.paper article.essay .sub{color:var(--cream-dim);border-bottom:1px solid var(--hair);padding-bottom:22px}
+body.paper article.essay h2{font-family:var(--body);font-weight:700;text-transform:none;letter-spacing:0;font-size:clamp(21px,2.6vw,25px);color:var(--ink);margin:42px 0 10px}
+body.paper article.essay p,body.paper article.essay li{color:#2a2723}
+body.paper article.essay .lead{color:var(--ink)}
+body.paper article.essay .lead::first-letter{float:left;font-family:var(--display);font-weight:700;font-size:4.1em;line-height:.82;padding:6px 10px 0 0;color:var(--ink)}
+body.paper article.essay figure img{border-radius:2px;box-shadow:0 0 0 1px var(--hair)}
+body.paper .essay-cta{background:var(--card);border:1px solid var(--ink);border-radius:2px;box-shadow:6px 6px 0 var(--ink)}
+body.paper article.essay .essay-cta .eyebrow{border:0;padding:0;margin:0!important}
+body.paper .made,body.paper .byline{color:var(--cream-dim)}
+
+/* Footer */
+body.paper footer{background:var(--ground-2);border-top:3px double var(--ink)}
+body.paper footer .pub{color:var(--ink)}
+body.paper footer .pub img{filter:invert(1) brightness(.12)}
