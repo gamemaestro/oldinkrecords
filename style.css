@@ -338,3 +338,9 @@ main.commons-room .c-title{color:#10241c}
 main.commons-room .c-item{background:none;border:0;box-shadow:none}
 main.commons-room .c-dl,main.commons-room .btn{background:#00838F;color:#fff;border:1.5px solid #005b63}
 main.commons-room .c-dl:hover,main.commons-room .btn:hover{background:#006c76;color:#fff;border-color:#004a51}
+footer nav.social{flex-basis:100%;order:3;gap:4px 20px;align-items:center;border-top:1px solid var(--hair);padding-top:14px}
+footer nav.social .label{font-family:var(--display);letter-spacing:.18em;text-transform:uppercase;font-size:11.5px;color:var(--gold);margin-right:6px}
+footer > .wrap > span{order:4}
+footer nav.legal{flex-basis:100%;order:4;gap:0 20px;font-size:13.5px}
+footer nav.legal a{min-height:40px}
+footer > .wrap > span{order:5}
