@@ -344,3 +344,5 @@ footer > .wrap > span{order:4}
 footer nav.legal{flex-basis:100%;order:4;gap:0 20px;font-size:13.5px}
 footer nav.legal a{min-height:40px}
 footer > .wrap > span{order:5}
+footer .wrap{justify-content:flex-start}
+footer nav[aria-label="Site"]{flex-basis:100%;order:2}
