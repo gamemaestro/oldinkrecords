@@ -40,7 +40,44 @@
 .home-kk .home-notebook .buy{justify-content:center}
 .home-kk .home-notebook .k,.home-kk .home-notebook h2{text-align:center;margin-left:auto;margin-right:auto}
 .home-kk .home-notebook p{text-align:center}
-@media (max-width:520px){@media (max-width:900px){
+@media (max-width:900px){
   .home-kk .home-notebook{display:flex;flex-direction:column;background:linear-gradient(90deg,transparent 0 10px,rgba(160,60,50,.35) 10px 12px,transparent 12px),repeating-linear-gradient(180deg,#fdfbf6 0 39px,rgba(120,96,60,.22) 39px 40px);background-color:#fdfbf6}
   .home-kk .home-notebook .nb-blueprint{order:2}
 }
+
+/* Dec 19 (b): black page with the scroll-twinkling starfield behind the closing sections */
+body:has(main.home){background:#000}
+canvas.starfield{position:fixed;inset:0;z-index:0;pointer-events:none}
+main.home{position:relative;z-index:1}
+body:has(main.home) > header.bar,body:has(main.home) > footer{position:relative;z-index:2}
+main.home > section.alt,main.home > section:not([class]){background:transparent;border-color:rgba(201,169,110,.16)}
+main.home > section.hero{background:linear-gradient(180deg,#000 0,rgba(0,0,0,.45) 22%,rgba(0,0,0,.6) 70%,#000 100%),url("/hero.jpg") center/cover no-repeat,#000}
+
+/* Bridge: the night sky of the podcast hero opens into dawn over the Kit window */
+.home-kk .home-hero.vista-wrap{background:linear-gradient(180deg,#eef6f2,#faf7f1 70%)}
+.home-kk .home-hero .vista::before{display:none;content:"";position:absolute;inset:0 0 auto;height:min(46%,260px);z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,#000 0,rgba(0,0,0,.72) 22%,rgba(14,18,32,.38) 55%,rgba(40,52,70,0) 100%)}
+main.home .feature-cover.emblem img{filter:contrast(1.5) brightness(1.04)}
+main.home > section.home-show{border-bottom:0}
+body:has(main.home) > footer{background:var(--ground)}
+
+/* Thin gold band between the podcast hero and the Kit */
+.home-band{background:#c9a96e;color:#14110c;border:0}
+.home-band .band-row{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;padding-block:18px}
+.home-band .band-copy{margin:0;font-size:18px;line-height:1.4;color:#14110c;min-width:0;flex:1 1 320px}
+.home-band .band-copy strong{font-family:var(--display,inherit);letter-spacing:.08em;text-transform:uppercase;font-size:15px;margin-right:6px}
+.home-band form.signup.band-form{margin:0;max-width:none;flex:0 1 460px;justify-content:flex-end;flex-wrap:nowrap;gap:10px}
+.home-band .band-form input[type=email]{flex:1 1 220px;min-height:44px;background:#fbf6ec;color:#14110c;border:1px solid rgba(20,17,12,.35);font-size:16px}
+.home-band .band-form input[type=email]::placeholder{color:#5a5145;opacity:1}
+.home-band .band-form input[type=email]:focus-visible{outline:2px solid #14110c}
+.home-band .band-form button{min-height:44px;padding:0 22px;border-radius:999px;border:0;background:#14110c;color:#f1e6cf;font:inherit;font-size:13px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.home-band .band-form button:hover{background:#000}
+@media (max-width:700px){.home-band .band-row{justify-content:center;text-align:center;padding-block:20px}.home-band form.signup.band-form{flex:1 1 100%;flex-wrap:wrap;justify-content:center}.home-band .band-form button{flex:1 1 100%}}
+main.home > section.home-band{padding:0}
+.home-band .band-copy strong{display:inline-block;margin-right:10px;padding:2px 10px;border:1px solid #14110c;border-radius:999px;font-size:12px;vertical-align:2px}
+/* Band: cream like Start Building, midnight button */
+.home-band{background:#f6f0e3}
+.home-band .band-form input[type=email]{background:#fffdf8;border-color:rgba(20,17,12,.28)}
+.home-band .band-form button{background:#0b1026;color:#f1e6cf}
+.home-band .band-form button:hover{background:#141b3d}
+.home-band .band-form button:focus-visible{outline:2px solid #0b1026;outline-offset:2px}
